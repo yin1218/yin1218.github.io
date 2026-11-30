@@ -3,7 +3,14 @@
 import { useEffect, useState } from 'react'
 import NextLink from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Locale, htmlLang, localeFromPathname, localizePath, stripLocale } from '@/data/i18n'
+import {
+  Locale,
+  htmlLang,
+  localeFromPathname,
+  localizePath,
+  publicLocales,
+  stripLocale,
+} from '@/data/i18n'
 import { dictionary } from '@/data/dictionary'
 import { track } from './track'
 
@@ -25,6 +32,8 @@ export default function LanguageSwitch() {
     window.addEventListener('hashchange', update)
     return () => window.removeEventListener('hashchange', update)
   }, [pathname])
+
+  if (publicLocales.length < 2) return null
 
   return (
     <nav className="language-switch" aria-label={dictionary[current].languageLabel}>

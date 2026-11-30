@@ -69,7 +69,12 @@ export default function PublicationList({
               {t.readMore}
             </Link>
             {item.links?.map((link) => (
-              <Link key={link.label} className="project-link" href={withBase(link.href)}>
+              <Link
+                key={link.label}
+                className="project-link"
+                href={withBase(link.href)}
+                analyticsResource={item.id}
+              >
                 {link.label}
                 {link.href.startsWith('http') && <span aria-hidden="true"> ↗</span>}
               </Link>

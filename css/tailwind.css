@@ -2486,6 +2486,13 @@ body {
 .home-voice {
   min-height: 13.5rem;
 }
+.home-voice strong {
+  font-weight: 600;
+  color: #93442f;
+}
+.dark .home-voice strong {
+  color: #dfaa92;
+}
 .home-profile p.home-voice-note {
   margin-top: 0.75rem;
   font-size: 0.78rem;

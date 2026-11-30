@@ -21,6 +21,8 @@ export default function ProjectList({
   const locale = useLocale()
   const t = dictionary[locale].projects
   const projectsData = getProjects(locale)
+  const demoNote = (project: (typeof projectsData)[number]) =>
+    project.demoLanguage === 'zh' ? ` ${t.demoInChinese}` : ''
   // Every tag used by at least one project, in order of first appearance.
   const tags = [...new Set(projectsData.flatMap((project) => project.roles ?? []))]
   // Analytics always report the English tag, whatever language the page is in.
@@ -71,7 +73,7 @@ export default function ProjectList({
             <Link
               href={project.href}
               analyticsResource={project.id}
-              aria-label={t.view(project.title)}
+              aria-label={`${t.view(project.title)}${demoNote(project)}`}
             >
               <Image
                 src={project.imgSrc}
@@ -127,9 +129,10 @@ export default function ProjectList({
                 className="project-link"
                 href={project.href}
                 analyticsResource={project.id}
-                aria-label={`${t.watchDemo}: ${project.title}`}
+                aria-label={`${t.watchDemo}${demoNote(project)}: ${project.title}`}
               >
-                {t.watchDemo} <span aria-hidden="true">↗</span>
+                {t.watchDemo}
+                {demoNote(project)} <span aria-hidden="true">↗</span>
               </Link>
             )}
           </div>

@@ -1,6 +1,7 @@
 import siteMetadata from '@/data/siteMetadata'
 import { education, publications, researchExperience } from '@/data/academicData'
 import { publicationDetails } from '@/data/publicationDetails'
+import { publicLocales } from '@/data/i18n'
 import { absoluteUrl, pageSEO } from '../seo'
 
 export const dynamic = 'force-static'
@@ -34,15 +35,24 @@ export function GET() {
     '',
     '## Pages',
     '',
-    ...[pageSEO.about, pageSEO.resume, pageSEO.projects, pageSEO.publications, pageSEO.blog].map(
-      (p) => `- [${p.title}](${absoluteUrl(p.path)}): ${p.description}`
-    ),
+    ...[
+      pageSEO.about,
+      pageSEO.resume,
+      pageSEO.projects,
+      pageSEO.publications,
+      pageSEO.misc,
+      pageSEO.blog,
+    ].map((p) => `- [${p.title}](${absoluteUrl(p.path)}): ${p.description}`),
     `- [CV (PDF)](${absoluteUrl('/static/files/chien-yin-wu-cv.pdf')})`,
-    `- [CV in Traditional Chinese (PDF)](${absoluteUrl('/static/files/chien-yin-wu-cv-zh.pdf')})`,
-    '',
-    '## Other languages',
-    '',
-    `- [繁體中文](${absoluteUrl('/zh')})`,
+    ...(publicLocales.includes('zh')
+      ? [
+          `- [CV in Traditional Chinese (PDF)](${absoluteUrl('/static/files/chien-yin-wu-cv-zh.pdf')})`,
+          '',
+          '## Other languages',
+          '',
+          `- [繁體中文](${absoluteUrl('/zh')})`,
+        ]
+      : []),
     '',
   ]
   return new Response(lines.join('\n'), {

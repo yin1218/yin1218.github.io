@@ -70,6 +70,8 @@ export default function BeyondResearch() {
                 aria-label={item.alt}
                 onMouseEnter={() => setFrame(index)}
                 onFocus={() => setFrame(index)}
+                data-analytics-event="photo_select"
+                data-analytics-resource={`photo-${index + 1}`}
                 onClick={() => setFrame(index)}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -109,6 +111,8 @@ export default function BeyondResearch() {
                 aria-label={t.sportLabel(item.name, item.tried)}
                 onMouseEnter={() => setSport(index)}
                 onFocus={() => setSport(index)}
+                data-analytics-event="sport_select"
+                data-analytics-resource={item.name}
                 onClick={() => setSport(index)}
               />
             </li>

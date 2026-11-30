@@ -5,6 +5,7 @@ import Link from '@/components/Link'
 import type { NowItem } from '@/data/nowData'
 import { getNow } from '@/data/localized'
 import { dictionary } from '@/data/dictionary'
+import { showTimeline } from '@/data/siteFeatures'
 import { useLocale } from './useLocale'
 
 // Small animated mark after each label: a caret while studying, a spinner while
@@ -82,9 +83,11 @@ export default function NowBlock() {
           </li>
         ))}
       </ul>
-      <Link className="home-detail-link" href="/resume#timeline">
-        {t.timelineLink}
-      </Link>
+      {showTimeline && (
+        <Link className="home-detail-link" href="/resume#timeline">
+          {t.timelineLink}
+        </Link>
+      )}
     </section>
   )
 }

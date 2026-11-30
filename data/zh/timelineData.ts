@@ -146,14 +146,6 @@ export const timelineItems: TimelineItem[] = [
   {
     lane: 'research',
     title: '大學部研究助理',
-    org: 'Lung-Pan Cheng',
-    start: '2022-07',
-    end: '2022-08',
-    detail: 'VR 視角切換投影系統的實驗，共 15 位參與者。',
-  },
-  {
-    lane: 'research',
-    title: '大學部研究助理',
     org: 'Ling-Chieh Kung',
     start: '2022-02',
     end: '2022-08',

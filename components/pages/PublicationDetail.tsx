@@ -50,6 +50,7 @@ export default function PublicationDetailPage({ slug, locale }: { slug: string; 
             <Link
               key={link.label}
               href={withBase(link.href)}
+              analyticsResource={detail.id}
               download={link.href.endsWith('.bib') ? `${detail.id}.bib` : undefined}
             >
               {link.label}

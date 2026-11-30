@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next'
-import { locales, localizePath } from '@/data/i18n'
+import { publicLocales, localizePath } from '@/data/i18n'
 import { publicationDetails } from '@/data/publicationDetails'
-import { absoluteUrl, pageSEO } from './seo'
+import { absoluteUrl, languageAlternates, pageSEO } from './seo'
 
 export const dynamic = 'force-static'
 
@@ -17,14 +17,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     if (!paths.includes(path)) paths.push(path)
   }
   return paths.flatMap((path) =>
-    locales.map((locale) => ({
+    publicLocales.map((locale) => ({
       url: absoluteUrl(localizePath(path, locale)),
-      alternates: {
-        languages: {
-          en: absoluteUrl(localizePath(path, 'en')),
-          'zh-Hant-TW': absoluteUrl(localizePath(path, 'zh')),
-        },
-      },
+      alternates: { languages: languageAlternates(path) },
     }))
   )
 }

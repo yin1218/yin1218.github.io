@@ -6,6 +6,7 @@ export const siteLinks = [
   { href: '/projects', title: 'Projects' },
   { href: '/about', title: 'About' },
   { href: '/resume', title: 'CV' },
+  { href: '/misc', title: 'Misc.' },
 ]
 
 export const pageSections: Record<string, { id: string; title: string }[]> = {
@@ -22,7 +23,6 @@ export const pageSections: Record<string, { id: string; title: string }[]> = {
   '/about': [
     { id: 'research', title: 'Research' },
     { id: 'working-with-people-and-technology', title: 'Experience' },
-    { id: 'beyond-research', title: 'Beyond research' },
   ],
   '/resume': [
     { id: 'education', title: 'Education' },

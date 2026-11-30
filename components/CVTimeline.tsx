@@ -266,6 +266,8 @@ export default function CVTimeline() {
             <button
               key={year}
               type="button"
+              data-analytics-event="timeline_year"
+              data-analytics-resource={String(year)}
               onClick={() => jumpTo(year)}
               aria-current={year === currentYear ? 'true' : undefined}
             >
@@ -280,6 +282,8 @@ export default function CVTimeline() {
               type="button"
               className={`cvt-chip cvt-lane-${lane.id}`}
               aria-pressed={active.has(lane.id)}
+              data-analytics-event="timeline_filter"
+              data-analytics-resource={lane.id}
               onClick={() => toggle(lane.id)}
               onDoubleClick={() => showOnly(lane.id)}
             >
@@ -288,7 +292,13 @@ export default function CVTimeline() {
             </button>
           ))}
           {active.size < lanes.length && (
-            <button type="button" className="cvt-chip cvt-reset" onClick={showAll}>
+            <button
+              type="button"
+              data-analytics-event="timeline_filter"
+              data-analytics-resource="all"
+              className="cvt-chip cvt-reset"
+              onClick={showAll}
+            >
               {t.showAll}
             </button>
           )}

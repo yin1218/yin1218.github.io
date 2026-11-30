@@ -62,7 +62,10 @@ export default function SidebarNavigation({ onNavigate }: { onNavigate?: () => v
             href={link.href}
             onClick={onNavigate}
             aria-current={
-              pathname === link.href || (link.href !== '/' && pathname.startsWith(`${link.href}/`))
+              pathname === link.href ||
+              (link.href !== '/' && pathname.startsWith(`${link.href}/`)) ||
+              // Essays belong to Misc.
+              (link.href === '/misc' && /^\/blog(\/|$)/.test(pathname))
                 ? 'page'
                 : undefined
             }

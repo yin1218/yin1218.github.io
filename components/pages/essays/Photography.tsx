@@ -42,8 +42,8 @@ export default function PhotographyEssay({ locale }: { locale: Locale }) {
         <Link href="https://www.instagram.com/wpbag.jpg/">@wpbag.jpg</Link>。
       </p>
 
-      <Link className="project-link" href="/about">
-        回到關於頁
+      <Link className="project-link" href="/misc">
+        回到其他頁
       </Link>
     </article>
   ) : (
@@ -100,8 +100,8 @@ export default function PhotographyEssay({ locale }: { locale: Locale }) {
         <Link href="https://www.instagram.com/wpbag.jpg/">@wpbag.jpg</Link>.
       </p>
 
-      <Link className="project-link" href="/about">
-        Back to About
+      <Link className="project-link" href="/misc">
+        Back to Misc.
       </Link>
     </article>
   )

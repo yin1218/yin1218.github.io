@@ -56,6 +56,8 @@ export default function ViewfinderPortrait() {
       <button
         type="button"
         className={firing ? 'home-portrait-frame is-firing' : 'home-portrait-frame'}
+        data-analytics-event="portrait_shutter"
+        data-analytics-resource={`frame-${((frame + 1) % total) + 1}`}
         onClick={shoot}
         aria-label={t.shutter}
       >

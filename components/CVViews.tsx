@@ -2,6 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from 'react'
 import CVTimeline from '@/components/CVTimeline'
+import { showTimeline } from '@/data/siteFeatures'
 import { dictionary } from '@/data/dictionary'
 import { useLocale } from './useLocale'
 
@@ -18,6 +19,7 @@ export default function CVViews({ header, children }: { header: ReactNode; child
   const [view, setView] = useState<View>('list')
 
   useEffect(() => {
+    if (!showTimeline) return
     const fromHash = () => setView(window.location.hash === '#timeline' ? 'timeline' : 'list')
     // Section links (#education …) point into the list, so following one leaves the timeline.
     const onClick = (event: MouseEvent) => {
@@ -48,20 +50,22 @@ export default function CVViews({ header, children }: { header: ReactNode; child
   return (
     <div className={view === 'timeline' ? 'academic-document cvt-page' : 'academic-document'}>
       {header}
-      <div className="cv-views" role="group" aria-label={t.label}>
-        {views.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            aria-pressed={view === item.id}
-            data-analytics-event="cv_view"
-            data-analytics-resource={item.id}
-            onClick={() => choose(item.id)}
-          >
-            {item.label}
-          </button>
-        ))}
-      </div>
+      {showTimeline && (
+        <div className="cv-views" role="group" aria-label={t.label}>
+          {views.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={view === item.id}
+              data-analytics-event="cv_view"
+              data-analytics-resource={item.id}
+              onClick={() => choose(item.id)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      )}
       <div hidden={view !== 'list'}>{children}</div>
       {view === 'timeline' && <CVTimeline />}
     </div>

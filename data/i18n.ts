@@ -1,6 +1,8 @@
 export type Locale = 'en' | 'zh'
 
 export const locales: Locale[] = ['en', 'zh']
+// Chinese is temporarily hidden. To restore it, rename app/_zh to app/(zh) and add 'zh' here.
+export const publicLocales: Locale[] = ['en']
 export const defaultLocale: Locale = 'en'
 
 /** Value of the `lang` attribute (and hreflang) for each locale. */

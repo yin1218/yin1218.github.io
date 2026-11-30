@@ -148,13 +148,6 @@ export const researchExperience: Experience[] = [
   },
   {
     title: 'Undergraduate Research Assistant',
-    organization: 'National Taiwan University · Advisor: Lung-Pan Cheng',
-    date: 'Summer 2022',
-    description:
-      'Designed and conducted experiments with 15 participants for a perspective-switching projection system in virtual reality.',
-  },
-  {
-    title: 'Undergraduate Research Assistant',
     organization: 'National Taiwan University · Advisor: Ling-Chieh Kung',
     date: 'Spring – summer 2022',
     description:

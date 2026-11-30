@@ -2,6 +2,7 @@
 
 import { useRef, useState } from 'react'
 import { dictionary } from '@/data/dictionary'
+import { track } from './track'
 import { useLocale } from './useLocale'
 
 export default function NamePronunciation({ audioSrc }: { audioSrc: string }) {
@@ -90,8 +91,12 @@ export default function NamePronunciation({ audioSrc }: { audioSrc: string }) {
         preload="none"
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}
-        onEnded={() => setIsPlaying(false)}
+        onEnded={() => {
+          setIsPlaying(false)
+          track('name_pronunciation_complete', { resource: 'name' })
+        }}
         onError={() => {
+          track('name_pronunciation_error', { resource: 'name' })
           setIsPlaying(false)
           setError(t.unavailable)
         }}

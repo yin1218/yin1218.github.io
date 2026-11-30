@@ -47,7 +47,7 @@ const projectsData: Project[] = [
       '以自然語言推論（Natural Language Inference）開發分類模型，並部署於 AWS。專案獲 InnoServe Awards IP 組第二名，並入圍 QS-Wharton Reimagine Education Awards 決選。',
     date: '2021',
     imgSrc: '/static/images/project/pathfinder.webp',
-    href: 'https://www.youtube.com/watch?v=AEFjUuhPILk',
+    href: 'https://www.youtube.com/watch?v=TzX1WWq8FT8',
     featured: true,
   },
   {
@@ -60,18 +60,8 @@ const projectsData: Project[] = [
     date: '2021',
     imgSrc: '/static/images/project/gotcha.webp',
     href: 'https://www.youtube.com/watch?v=YXzMDNRGixM',
+    demoLanguage: 'zh',
     featured: true,
-  },
-  {
-    id: 'dormy',
-    title: 'Dormy, be your homie',
-    roles: ['概念發想', '開發'],
-    description: '一個服務媒合網站，讓國立臺灣大學的住宿生滿足日常生活所需。',
-    contribution: '構思並以 React.js 開發這個平台。',
-    date: '2021 年冬季',
-    imgSrc: '/static/images/project/dormy.webp',
-    href: 'https://youtu.be/gYOxBSz9LmE',
-    featured: false,
   },
   {
     id: 'swappy',
@@ -82,15 +72,8 @@ const projectsData: Project[] = [
     date: '2021',
     imgSrc: '/static/images/project/swappy.webp',
     href: 'https://www.youtube.com/watch?v=HI4xZkTqql0',
+    demoLanguage: 'zh',
     featured: false,
-  },
-  {
-    id: 'habitra',
-    title: 'Habitra, habit tracker',
-    roles: ['概念發想', '開發'],
-    description: '一個網站，讓人透過和他人聚在一起、設定目標，養成習慣。',
-    contribution: '構思並以 React.js 開發這個網站。',
-    date: '2021 年冬季',
   },
 ]
 

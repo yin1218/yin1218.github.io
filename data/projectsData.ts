@@ -6,6 +6,8 @@ export interface Project {
   roles?: string[]
   date: string
   href?: string
+  // Set when the linked video is not in English; the demo link then says so.
+  demoLanguage?: 'zh'
   imgSrc?: string
   featured?: boolean
 }
@@ -48,7 +50,7 @@ const projectsData: Project[] = [
       'Developed a classification model using Natural Language Inference and deployed it on AWS. The project received Second Prize in the InnoServe Awards IP category and was a finalist in the QS-Wharton Reimagine Education Awards.',
     date: '2021',
     imgSrc: '/static/images/project/pathfinder.webp',
-    href: 'https://www.youtube.com/watch?v=AEFjUuhPILk',
+    href: 'https://www.youtube.com/watch?v=TzX1WWq8FT8',
     featured: true,
   },
   {
@@ -62,19 +64,8 @@ const projectsData: Project[] = [
     date: '2021',
     imgSrc: '/static/images/project/gotcha.webp',
     href: 'https://www.youtube.com/watch?v=YXzMDNRGixM',
+    demoLanguage: 'zh',
     featured: true,
-  },
-  {
-    id: 'dormy',
-    title: 'Dormy, be your homie',
-    roles: ['Concept', 'Development'],
-    description:
-      'A service-matching website helping National Taiwan University dormitory residents meet their everyday needs.',
-    contribution: 'Conceived and developed the platform with React.js.',
-    date: 'Winter 2021',
-    imgSrc: '/static/images/project/dormy.webp',
-    href: 'https://youtu.be/gYOxBSz9LmE',
-    featured: false,
   },
   {
     id: 'swappy',
@@ -87,15 +78,8 @@ const projectsData: Project[] = [
     date: '2021',
     imgSrc: '/static/images/project/swappy.webp',
     href: 'https://www.youtube.com/watch?v=HI4xZkTqql0',
+    demoLanguage: 'zh',
     featured: false,
-  },
-  {
-    id: 'habitra',
-    title: 'Habitra, habit tracker',
-    roles: ['Concept', 'Development'],
-    description: 'A website helping people form habits by gathering with others and setting goals.',
-    contribution: 'Conceived and developed the website with React.js.',
-    date: 'Winter 2021',
   },
 ]
 

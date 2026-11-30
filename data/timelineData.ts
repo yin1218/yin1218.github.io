@@ -167,14 +167,6 @@ export const timelineItems: TimelineItem[] = [
   {
     lane: 'research',
     title: 'Undergraduate Research Assistant',
-    org: 'Lung-Pan Cheng',
-    start: '2022-07',
-    end: '2022-08',
-    detail: 'Experiments with 15 participants for a VR perspective-switching projection system.',
-  },
-  {
-    lane: 'research',
-    title: 'Undergraduate Research Assistant',
     org: 'Ling-Chieh Kung',
     start: '2022-02',
     end: '2022-08',

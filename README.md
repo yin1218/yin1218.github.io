@@ -59,17 +59,42 @@ python3 scripts/generate-cv.py
 
 Umami 儀表板可查看各頁瀏覽量、來源網站、國家與地區，以及 UTM 來源。指標定義見 [Umami 官方文件](https://docs.umami.is/docs/metric-definitions)。
 
-啟用 Umami 後，另可在 Events 查看以下點擊：
+啟用 Umami 後，另可在 Events 查看以下事件：
 
-| 事件                                                   | 行為               |
-| ------------------------------------------------------ | ------------------ |
-| `research_open`                                        | 開啟研究介紹       |
-| `paper_open`                                           | 點擊論文或 DOI     |
-| `demo_open`                                            | 點擊專案示範影片   |
-| `cv_download`                                          | 點擊下載 CV PDF    |
-| `citation_download`                                    | 點擊下載 BibTeX    |
-| `contact_click`                                        | 點擊 Email         |
-| `name_pronunciation_play` / `name_pronunciation_pause` | 播放或暫停姓名發音 |
+| 事件                                                       | 行為                                    |
+| ---------------------------------------------------------- | --------------------------------------- |
+| `research_open`                                            | 開啟研究介紹                            |
+| `paper_open`                                               | 點擊論文或 DOI                          |
+| `demo_open`                                                | 點擊專案示範影片                        |
+| `essay_open`                                               | 開啟隨筆                                |
+| `cv_download`                                              | 點擊下載 CV PDF                         |
+| `citation_download`                                        | 點擊下載 BibTeX                         |
+| `file_open`                                                | 開啟其他站內檔案                        |
+| `contact_click`                                            | 點擊 Email                              |
+| `profile_open`                                             | 點擊 ORCID、GitHub 等個人頁             |
+| `outbound_open`                                            | 點擊其他外部連結，只記網域              |
+| `page_link`                                                | 點擊站內頁面連結                        |
+| `section_jump`                                             | 點擊頁內章節連結                        |
+| `section_view`                                             | 首次讀到某章節，附順序與經過秒數        |
+| `section_dwell`                                            | 在某章節停留的秒數                      |
+| `page_read`                                                | 整頁閱讀秒數與最深捲動比例              |
+| `scroll_depth`                                             | 捲動達 25%、50%、75% 或 100%            |
+| `entry_view`                                               | 專案、論文或經歷在畫面停留一秒以上      |
+| `project_filter`                                           | 切換專案篩選                            |
+| `name_pronunciation_play` / `name_pronunciation_pause`     | 播放或暫停姓名發音                      |
+| `name_pronunciation_complete` / `name_pronunciation_error` | 聽完發音或播放失敗                      |
+| `portrait_shutter`                                         | 點擊首頁照片換張                        |
+| `photo_select` / `sport_select`                            | 點擊 About 的照片或運動                 |
+| `sport_photos_open` / `sports_expand`                      | 開啟運動照片或展開清單                  |
+| `theme_set` / `atmosphere_set`                             | 切換主題或咖啡廳光線                    |
+| `mobile_nav_open` / `mobile_nav_close`                     | 開關手機選單                            |
+| `email_copy` / `text_copy`                                 | 複製含 Email 或其他文字，只記位置與長度 |
+| `page_print`                                               | 列印頁面                                |
+| `page_not_found`                                           | 進到 404，附網址路徑與來源類型          |
+| `cv_view` / `timeline_year` / `timeline_filter`            | 時間軸操作（目前隱藏）                  |
+| `voice_switch` / `language_set`                            | 切換介紹版本或語言（目前隱藏）          |
+
+點擊事件另附 `placement`（頁首、側欄或所在章節），連結再附 `opens`（同分頁或新分頁，含中鍵點擊）。追蹤程式尚未載入時，事件會暫存最多十秒。
 
 事件附帶專案識別碼與當前頁面路徑，不附帶電子郵件地址或完整外部網址。點擊不代表完成下載、寄信或讀完論文。追蹤程式未載入或被阻擋時，連結與播放功能仍可正常使用。事件功能依 [Umami 官方追蹤介面](https://docs.umami.is/docs/track-events) 實作。
 

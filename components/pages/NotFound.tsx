@@ -1,6 +1,7 @@
 'use client'
 
 import { useEffect, useState } from 'react'
+import { track } from '@/components/track'
 import Link from '@/components/Link'
 import { Locale, htmlLang, localeFromPathname } from '@/data/i18n'
 import { dictionary } from '@/data/dictionary'
@@ -10,6 +11,16 @@ import { dictionary } from '@/data/dictionary'
 export default function NotFoundPage({ locale: initial }: { locale: Locale }) {
   const [locale, setLocale] = useState(initial)
   useEffect(() => setLocale(localeFromPathname(window.location.pathname)), [])
+  // The address that failed and, for links within the site, the page it was linked from.
+  useEffect(() => {
+    const { pathname, origin } = window.location
+    const from = document.referrer.startsWith(`${origin}/`)
+      ? new URL(document.referrer).pathname
+      : document.referrer
+        ? 'external'
+        : 'direct'
+    track('page_not_found', { resource: pathname.slice(0, 200), from })
+  }, [])
   const t = dictionary[locale].notFound
   return (
     <div

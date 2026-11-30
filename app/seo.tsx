@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import siteMetadata from '@/data/siteMetadata'
-import { Locale, htmlLang, localizePath, ogLocale } from '@/data/i18n'
+import { Locale, htmlLang, localizePath, publicLocales, ogLocale } from '@/data/i18n'
 
 export const pageSEO = {
   home: {
@@ -37,6 +37,12 @@ export const pageSEO = {
     title: 'Academic CV',
     description:
       'Academic CV of Chien-Yin Wu (巫芊瑩): NTU education, publications, research, frontend development, teaching, awards, and technical skills.',
+  },
+  misc: {
+    path: '/misc',
+    title: 'Misc.',
+    description:
+      'Chien-Yin Wu (巫芊瑩) beyond research: cafés, photography, and trying new sports.',
   },
   blog: {
     path: '/blog',
@@ -113,6 +119,11 @@ export const pageSEOzh: { [K in keyof typeof pageSEO]: PageSEO } = {
     description:
       '巫芊瑩（Chien-Yin Wu）的學術履歷：臺大學歷、著作、研究、前端開發、教學、獎項與技術能力。',
   },
+  misc: {
+    path: '/misc',
+    title: '其他',
+    description: '巫芊瑩（Chien-Yin Wu）研究之外的生活：咖啡廳、攝影，還有嘗試新的運動。',
+  },
   blog: {
     path: '/blog',
     title: '隨筆',
@@ -158,7 +169,9 @@ interface PageSEOProps {
 export function languageAlternates(path: string) {
   return {
     en: absoluteUrl(localizePath(path, 'en')),
-    [htmlLang.zh]: absoluteUrl(localizePath(path, 'zh')),
+    ...(publicLocales.includes('zh') && {
+      [htmlLang.zh]: absoluteUrl(localizePath(path, 'zh')),
+    }),
     'x-default': absoluteUrl(localizePath(path, 'en')),
   }
 }

@@ -28,7 +28,13 @@ export default function SportsList({ sports, limit }: { sports: Sport[]; limit?:
         {shown.map((sport) => (
           <li key={sport.name} className={sport.photos?.length ? 'has-photos' : undefined}>
             {sport.photos?.length ? (
-              <button type="button" onClick={() => setOpen(sport)} aria-haspopup="dialog">
+              <button
+                type="button"
+                data-analytics-event="sport_photos_open"
+                data-analytics-resource={sport.name}
+                onClick={() => setOpen(sport)}
+                aria-haspopup="dialog"
+              >
                 {sport.name}
                 <span className="sports-photo-count" aria-hidden="true">
                   {t.photos(sport.photos.length)}
@@ -41,7 +47,13 @@ export default function SportsList({ sports, limit }: { sports: Sport[]; limit?:
         ))}
         {hidden > 0 && (
           <li className="has-photos">
-            <button type="button" aria-label={t.showMore(hidden)} onClick={() => setExpanded(true)}>
+            <button
+              type="button"
+              aria-label={t.showMore(hidden)}
+              data-analytics-event="sports_expand"
+              data-analytics-resource="more"
+              onClick={() => setExpanded(true)}
+            >
               +{hidden}
             </button>
           </li>

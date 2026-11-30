@@ -8,6 +8,7 @@ export const siteLinks = [
   { href: '/projects', title: '專案' },
   { href: '/about', title: '關於' },
   { href: '/resume', title: '履歷' },
+  { href: '/misc', title: '其他' },
 ]
 
 export const pageSections: Record<string, { id: string; title: string }[]> = {
@@ -24,7 +25,6 @@ export const pageSections: Record<string, { id: string; title: string }[]> = {
   '/about': [
     { id: 'research', title: '研究' },
     { id: 'working-with-people-and-technology', title: '經歷' },
-    { id: 'beyond-research', title: '研究之外' },
   ],
   '/resume': [
     { id: 'education', title: '學歷' },

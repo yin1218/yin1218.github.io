@@ -1,4 +1,5 @@
 import MovedPage from '@/components/pages/Moved'
+import { showTimeline } from '@/data/siteFeatures'
 import { absoluteUrl } from 'app/seo'
 
 // A retired address kept alive; it forwards to its new home.
@@ -9,5 +10,9 @@ export const metadata = {
 }
 
 export default function Page() {
-  return <MovedPage locale="en" to="/resume#timeline" label="Go to the CV timeline" />
+  return showTimeline ? (
+    <MovedPage locale="en" to="/resume#timeline" label="Go to the CV timeline" />
+  ) : (
+    <MovedPage locale="en" to="/resume" label="Go to the CV" />
+  )
 }

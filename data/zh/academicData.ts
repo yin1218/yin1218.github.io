@@ -77,12 +77,6 @@ export const researchExperience: Experience[] = [
   },
   {
     title: '大學部研究助理',
-    organization: '國立臺灣大學 · 指導教授：Lung-Pan Cheng',
-    date: '2022 年夏季',
-    description: '設計並執行虛擬實境視角切換投影系統的實驗，共 15 位參與者。',
-  },
-  {
-    title: '大學部研究助理',
     organization: '國立臺灣大學 · 指導教授：Ling-Chieh Kung',
     date: '2022 年春季 – 夏季',
     description: '以 Lasso 與 Ridge 迴歸為 Global Express 建立外送員抵達率預測模型，支援營運規劃。',

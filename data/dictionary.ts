@@ -75,6 +75,7 @@ interface Dictionary {
     learnMore: (title: string) => string
     project: string
     watchDemo: string
+    demoInChinese: string
   }
   publications: {
     myRole: string
@@ -209,6 +210,7 @@ const en: Dictionary = {
     learnMore: (title) => `Learn more about ${title}`,
     project: 'Project',
     watchDemo: 'Watch demo',
+    demoInChinese: '(in Chinese)',
   },
   publications: {
     myRole: 'My role',
@@ -338,6 +340,7 @@ const zh: Dictionary = {
     learnMore: (title) => `進一步了解 ${title}`,
     project: '專案',
     watchDemo: '看展示影片',
+    demoInChinese: '（中文）',
   },
   publications: {
     myRole: '我的角色',

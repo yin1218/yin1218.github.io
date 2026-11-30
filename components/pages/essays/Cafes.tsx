@@ -111,8 +111,8 @@ export default function CafesEssay({ locale }: { locale: Locale }) {
         <li>Robert Stebbins 談嚴肅休閒與隨興休閒</li>
       </ul>
 
-      <Link className="project-link" href="/about">
-        回到關於頁
+      <Link className="project-link" href="/misc">
+        回到其他頁
       </Link>
     </article>
   ) : (
@@ -273,8 +273,8 @@ export default function CafesEssay({ locale }: { locale: Locale }) {
         <li>Robert Stebbins on serious and casual leisure</li>
       </ul>
 
-      <Link className="project-link" href="/about">
-        Back to About
+      <Link className="project-link" href="/misc">
+        Back to Misc.
       </Link>
     </article>
   )

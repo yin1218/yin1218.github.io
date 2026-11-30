@@ -17,6 +17,8 @@ export default function MobileNav() {
         type="button"
         aria-label={t.openNavigation}
         aria-expanded={open}
+        data-analytics-event="mobile_nav_open"
+        data-analytics-resource="menu"
         onClick={() => setOpen(true)}
         className="sidebar-menu-button"
       >
@@ -41,6 +43,8 @@ export default function MobileNav() {
               type="button"
               onClick={close}
               aria-label={t.closeNavigation}
+              data-analytics-event="mobile_nav_close"
+              data-analytics-resource="menu"
               className="sidebar-menu-button"
             >
               <svg

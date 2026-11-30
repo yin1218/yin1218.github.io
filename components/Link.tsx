@@ -12,7 +12,15 @@ type Props = LinkProps &
     analyticsResource?: string
   }
 
-function analyticsDetails(href: string) {
+const profileHosts: Record<string, string> = {
+  'orcid.org': 'orcid',
+  'github.com': 'github',
+  'linkedin.com': 'linkedin',
+  'instagram.com': 'instagram',
+  'threads.com': 'threads',
+}
+
+function analyticsDetails(href: string): { event: string; resource: string } | undefined {
   if (href.startsWith('mailto:')) return { event: 'contact_click', resource: 'email' }
   // Both languages' PDFs count as the same resource.
   if (/\/chien-yin-wu-cv(-zh)?\.pdf$/.test(href)) return { event: 'cv_download', resource: 'cv' }
@@ -29,6 +37,18 @@ function analyticsDetails(href: string) {
     return { event: 'research_open', resource: href.split('/')[2] }
   }
   if (href.startsWith('/blog/')) return { event: 'essay_open', resource: href.split('/')[2] }
+  if (href.startsWith('#')) return { event: 'section_jump', resource: href.slice(1) }
+  if (href.startsWith('/static/')) {
+    return { event: 'file_open', resource: href.split('/').pop() || href }
+  }
+  if (href.startsWith('/')) return { event: 'page_link', resource: href }
+  const host = /^https?:\/\/(?:www\.)?([^/?#]+)/.exec(href)?.[1]
+  if (!host) return
+  const profile = profileHosts[host]
+  // Outbound links report the site only, never the full address.
+  return profile
+    ? { event: 'profile_open', resource: profile }
+    : { event: 'outbound_open', resource: host }
 }
 
 const CustomLink = ({ href, analyticsResource, ...rest }: Props) => {
@@ -59,7 +79,7 @@ const CustomLink = ({ href, analyticsResource, ...rest }: Props) => {
   }
 
   if (isAnchorLink) {
-    return <a className="break-words" href={href} {...rest} />
+    return <a className="break-words" href={href} {...analytics} {...rest} />
   }
 
   return (

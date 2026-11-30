@@ -17,15 +17,19 @@ const enVoices: Voice[] = [
     label: dictionary.en.home.voices.researcher,
     paragraphs: [
       <>
-        I study how AI-generated suggestions shape how people see themselves and present themselves
-        to others. I build generative AI prototypes and use interviews to learn how people respond
-        to them. Next, I want to ask how such suggestions can leave people room to judge them and to
-        decline them.
+        I study{' '}
+        <strong>
+          how AI-generated suggestions shape how people see themselves and present themselves to
+          others
+        </strong>
+        . I build generative AI prototypes and use interviews to learn how people respond to them.
+        Next, I want to ask how such suggestions can{' '}
+        <strong>leave people room to judge them and to decline them</strong>.
       </>,
       <>
         I completed my master’s degree in Information Management at National Taiwan University in
-        August 2026 under the supervision of Nanyi Bi. I am applying to PhD programs in
-        human–computer interaction for fall 2027.
+        August 2026 under the supervision of Nanyi Bi. I am applying to{' '}
+        <strong>PhD programs in human–computer interaction for fall 2027</strong>.
       </>,
       <>
         Outside research, I enjoy visiting cafés, people-watching, taking photographs, and trying a
@@ -74,12 +78,13 @@ const zhVoices: Voice[] = [
     label: dictionary.zh.home.voices.researcher,
     paragraphs: [
       <>
-        我研究 AI 生成的建議如何影響人們看待自己，以及向他人呈現自己。我開發生成式 AI
-        原型，再透過訪談了解大家的反應。接下來，我想探討這類建議如何為人保留判斷的空間，也讓人能夠拒絕。
+        我研究 <strong>AI 生成的建議如何影響人們看待自己，以及向他人呈現自己</strong>。我開發生成式
+        AI 原型，再透過訪談了解大家的反應。接下來，我想探討這類建議如何
+        <strong>為人保留判斷的空間，也讓人能夠拒絕</strong>。
       </>,
       <>
-        我在 2026 年 8 月取得國立臺灣大學資訊管理碩士學位，指導教授為 Nanyi Bi，目前正在申請 2027
-        年秋季入學的人機互動博士班。
+        我在 2026 年 8 月取得國立臺灣大學資訊管理碩士學位，指導教授為 Nanyi Bi，目前正在申請{' '}
+        <strong>2027 年秋季入學的人機互動博士班</strong>。
       </>,
       <>研究之外，我喜歡逛咖啡廳、觀察路人、拍照，有機會就嘗試新的運動。</>,
     ],
@@ -117,6 +122,9 @@ const zhVoices: Voice[] = [
 
 const voicesByLocale: Record<Locale, Voice[]> = { en: enVoices, zh: zhVoices }
 
+// The "Reading as" switch is temporarily hidden: only the researcher introduction is shown.
+const showReadingAs = false
+
 const ids = ['research', 'education', 'observations']
 
 export default function HomeIntro() {
@@ -135,21 +143,23 @@ export default function HomeIntro() {
           </p>
         ))}
       </div>
-      <div className="home-reading" role="group" aria-label={t.readingAs}>
-        <span className="home-reading-label">{t.readingAs}</span>
-        {voices.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            aria-pressed={item.id === active}
-            data-analytics-event="voice_switch"
-            data-analytics-resource={item.id}
-            onClick={() => setActive(item.id)}
-          >
-            {item.label}
-          </button>
-        ))}
-      </div>
+      {showReadingAs && (
+        <div className="home-reading" role="group" aria-label={t.readingAs}>
+          <span className="home-reading-label">{t.readingAs}</span>
+          {voices.map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              aria-pressed={item.id === active}
+              data-analytics-event="voice_switch"
+              data-analytics-resource={item.id}
+              onClick={() => setActive(item.id)}
+            >
+              {item.label}
+            </button>
+          ))}
+        </div>
+      )}
     </div>
   )
 }
