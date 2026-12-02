@@ -843,6 +843,11 @@ body {
   }
 }
 
+/* Reserve the scrollbar gutter on short pages so the shell keeps its position. */
+html {
+  scrollbar-gutter: stable;
+}
+
 /* Persistent notebook index; the reading column stays independent. */
 .site-shell {
   max-width: 1344px;
