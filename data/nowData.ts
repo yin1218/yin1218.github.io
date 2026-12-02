@@ -11,7 +11,7 @@ export interface NowItem {
   href?: string
 }
 
-export const nowUpdated = { iso: '2026-11', label: 'November 2026' }
+export const nowUpdated = { iso: '2026-12', label: 'December 2026' }
 
 export const nowItems: NowItem[] = [
   {
@@ -25,7 +25,7 @@ export const nowItems: NowItem[] = [
     lane: 'work',
     label: 'Building',
     glyph: 'spinner',
-    text: 'A research system for an NSTC-funded project',
+    text: 'AI agent-led creativity training with Chinese characters',
     detail: 'Full-time research assistant with Nian-Shing Chen, NTNU · since November 2026',
   },
   {

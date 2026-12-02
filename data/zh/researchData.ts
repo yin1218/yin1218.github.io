@@ -2,7 +2,8 @@
 const researchInterests = [
   {
     title: '以人為本的 AI',
-    description: '設計並研究 AI 工具，輔助人們的想法與日常決定，包括自我呈現。',
+    description:
+      '將 AI 建議設計為「邀請」而非「成品答案」，支持人們在日常與自我呈現情境下形成獨立判斷與標準。',
   },
   {
     title: '跨文化溝通',

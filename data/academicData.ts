@@ -130,7 +130,7 @@ export const researchExperience: Experience[] = [
       'National Taiwan Normal University · NSTC-funded project · Supervisor: Nian-Shing Chen',
     date: 'November 2026 – present',
     description:
-      'Implementing a research system for a project funded by Taiwan’s National Science and Technology Council (NSTC).',
+      'Developing AI agent-led creativity training with Chinese characters and designing an empirical experiment for an NSTC-funded project.',
   },
   {
     title: 'Part-time Research Assistant',
@@ -157,10 +157,11 @@ export const researchExperience: Experience[] = [
 
 export const workExperience: Experience[] = [
   {
-    title: 'InnoServe Intern',
-    organization: 'Jubo Health',
-    date: 'Spring 2026 – October 2026',
-    description: 'Automated order processing via APIs and consolidated the sales rules.',
+    title: 'Software Developer Intern',
+    organization: 'Jubo Health Technologies',
+    date: 'January 2026 – October 2026',
+    description:
+      'Developed CRM features for payment reminders, invoicing, and receivables with SAP integration.',
   },
   {
     title: 'Part-time Frontend Developer',
@@ -216,6 +217,13 @@ export const teachingExperience: Experience[] = [
 
 export const leadershipExperience: Experience[] = [
   {
+    title: 'International Companion',
+    organization: 'International Companions for Learning (ICL)',
+    date: 'Fall 2024; Fall 2025',
+    description:
+      'Co-led online cultural exchange for children with U.S. and Peruvian partners; interpreted live.',
+  },
+  {
     title: 'Workshop Instructor',
     organization: 'Taiwan FactCheck Education Foundation',
     date: 'Spring 2023',
@@ -237,7 +245,16 @@ export const leadershipExperience: Experience[] = [
 ]
 
 export const awards = [
-  { title: 'Garmin Scholarship', date: '2025', description: 'NT$100,000 scholarship recipient.' },
+  {
+    title: 'Garmin Scholarship',
+    date: '2025',
+    description: 'NT$100,000 (≈US$3,100) scholarship recipient.',
+  },
+  {
+    title: 'Travel Grant for CHI 2025, NSTC Taiwan',
+    date: '2025',
+    description: 'NT$30,000 (≈US$930) international conference travel grant.',
+  },
   { title: 'InnoServe Awards', date: '2021', description: 'Second Prize, IP category.' },
   { title: 'QS-Wharton Reimagine Education Awards', date: '2021', description: 'Finalist.' },
   {

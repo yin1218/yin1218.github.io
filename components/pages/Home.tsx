@@ -4,6 +4,7 @@ import ViewfinderPortrait from '@/components/ViewfinderPortrait'
 import NamePronunciation from '@/components/NamePronunciation'
 import CVDownload from '@/components/CVDownload'
 import NowBlock from '@/components/NowBlock'
+import { showNow } from '@/data/siteFeatures'
 import siteMetadata from '@/data/siteMetadata'
 import { Locale } from '@/data/i18n'
 import { dictionary } from '@/data/dictionary'
@@ -36,7 +37,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
         </div>
         <ViewfinderPortrait />
       </section>
-      <NowBlock />
+      {showNow && <NowBlock />}
     </div>
   )
 }

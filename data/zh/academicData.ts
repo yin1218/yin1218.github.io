@@ -59,7 +59,7 @@ export const researchExperience: Experience[] = [
     title: '專任研究助理',
     organization: '國立臺灣師範大學 · 國科會（NSTC）補助計畫 · 指導教授：Nian-Shing Chen',
     date: '2026 年 11 月 – 迄今',
-    description: '負責國家科學及技術委員會（國科會）補助計畫的研究系統實作。',
+    description: '開發以 AI 代理人引導漢字創造力訓練之系統，並設計實證實驗（國科會補助計畫）。',
   },
   {
     title: '兼任研究助理',
@@ -85,10 +85,10 @@ export const researchExperience: Experience[] = [
 
 export const workExperience: Experience[] = [
   {
-    title: 'InnoServe 實習生',
-    organization: 'Jubo Health',
-    date: '2026 年春季 – 2026 年 10 月',
-    description: '透過 API 自動化訂單處理，並統整銷售規則。',
+    title: '軟體開發實習生',
+    organization: '智齡科技（Jubo Health Technologies）',
+    date: '2026 年 1 月 – 2026 年 10 月',
+    description: '開發與 SAP 整合的 CRM 帳務提醒、開立發票與應收帳款功能。',
   },
   {
     title: '兼職前端工程師',
@@ -141,6 +141,12 @@ export const teachingExperience: Experience[] = [
 
 export const leadershipExperience: Experience[] = [
   {
+    title: '國際學伴志工',
+    organization: '國際學伴計畫（ICL）',
+    date: '2024 年秋季；2025 年秋季',
+    description: '連續兩學期與美、秘交換生合作為台灣國中小學生設計線上跨文化課程並擔任即時口譯。',
+  },
+  {
     title: '工作坊講師',
     organization: '台灣事實查核教育基金會',
     date: '2023 年春季',
@@ -162,6 +168,11 @@ export const leadershipExperience: Experience[] = [
 
 export const awards = [
   { title: 'Garmin 獎學金', date: '2025', description: '獲頒新臺幣 10 萬元獎學金。' },
+  {
+    title: '國科會（NSTC）出席國際學術會議補助（CHI 2025）',
+    date: '2025',
+    description: '獲頒新臺幣 3 萬元補助。',
+  },
   { title: 'InnoServe Awards', date: '2021', description: 'IP 組第二名。' },
   { title: 'QS-Wharton Reimagine Education Awards', date: '2021', description: '入圍決選。' },
   {

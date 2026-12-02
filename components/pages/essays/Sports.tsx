@@ -16,9 +16,7 @@ export default function SportsEssay({ locale }: { locale: Locale }) {
       </p>
 
       <h2 id="why">為什麼開始</h2>
-      <p>
-        我出生時，心臟還沒發育完全。後來雖然長好了，習慣卻已經養成：很多時候，我都不會被鼓勵去運動，所以也就沒動。
-      </p>
+      <p>我以前身體不太好，很多時候都不會被鼓勵去運動，久而久之也就養成不太動的習慣。</p>
       <p>
         大學時，課業和比賽讓我長時間黏在螢幕前，接著疫情又把我困在家裡。不知道從什麼時候開始，我覺得跟自己的身體保持連結很重要，就開始嘗試各種運動。
       </p>
@@ -31,7 +29,7 @@ export default function SportsEssay({ locale }: { locale: Locale }) {
       <h2 id="next">接下來想試（{nextSports.length}）</h2>
       <SportsList sports={nextSports} />
       <p className="sports-invite">
-        如果其中哪一項也在你的清單上，或是你本來就有在玩、也願意帶新手，歡迎
+        如果其中哪一項也在你的清單上、你本來就有在玩也願意帶新手，或是有其他推薦的運動，歡迎
         <Link href={`mailto:${siteMetadata.email}`}>寫信給我</Link>，很想跟你一起試試看。
       </p>
 
@@ -50,9 +48,8 @@ export default function SportsEssay({ locale }: { locale: Locale }) {
 
       <h2 id="why">Why I started</h2>
       <p>
-        I was born with a heart that had not finished forming. It did finish growing later, but by
-        then the habit was set: in many situations I was not encouraged to exercise, and so I did
-        not.
+        When I was younger, my health was not very strong. In many situations I was not encouraged
+        to exercise, and over time the habit of staying inactive set in.
       </p>
       <p>
         During university I spent long hours in front of a screen, between coursework and
@@ -74,9 +71,9 @@ export default function SportsEssay({ locale }: { locale: Locale }) {
       <h2 id="next">Next on the list ({nextSports.length})</h2>
       <SportsList sports={nextSports} />
       <p className="sports-invite">
-        If one of these is on your list too, or you already do it and are happy to take a beginner
-        along, <Link href={`mailto:${siteMetadata.email}`}>write to me</Link>. I would love to try
-        it together.
+        If one of these is on your list too, you already do it and are happy to take a beginner
+        along, or you have other ideas, <Link href={`mailto:${siteMetadata.email}`}>write to me</Link>
+        . I would love to try it together.
       </p>
 
       <Link className="project-link" href="/misc">

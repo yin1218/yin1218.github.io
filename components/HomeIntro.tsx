@@ -19,12 +19,12 @@ const enVoices: Voice[] = [
       <>
         I study{' '}
         <strong>
-          how AI-generated suggestions shape how people see themselves and present themselves to
-          others
+          how AI systems can expand what people see as possible while leaving room to form and own
+          their judgment
         </strong>
-        . I build generative AI prototypes and use interviews to learn how people respond to them.
-        Next, I want to ask how such suggestions can{' '}
-        <strong>leave people room to judge them and to decline them</strong>.
+        . Using research through design, I build generative AI prototypes and use qualitative
+        studies to learn how people respond to them. Next, I want to explore the potential of
+        designing AI suggestions as <strong>invitations instead of finished answers</strong>.
       </>,
       <>
         I completed my master’s degree in Information Management at National Taiwan University in
@@ -32,8 +32,9 @@ const enVoices: Voice[] = [
         <strong>PhD programs in human–computer interaction for fall 2027</strong>.
       </>,
       <>
-        Outside research, I enjoy visiting cafés, people-watching, taking photographs, and trying a
-        new sport whenever I can.
+        Outside research, I enjoy <Link href="/blog/cafes-and-me">visiting cafés</Link>,
+        people-watching, <Link href="/blog/photography-and-me">taking photographs</Link>, and{' '}
+        <Link href="/blog/sports-and-me">trying a new sport</Link> whenever I can.
       </>,
     ],
   },
@@ -42,9 +43,9 @@ const enVoices: Voice[] = [
     label: dictionary.en.home.voices.industry,
     paragraphs: [
       <>
-        Alongside research I have worked as a frontend developer: on LINE TODAY at LINE Taiwan, on a
-        tool for teachers at Junyi Academy, and as an intern automating order workflows at Jubo
-        Health.
+        Alongside research I have worked as a software developer: on LINE TODAY at LINE Taiwan, on a
+        tool for teachers at Junyi Academy, and as an intern building CRM features with SAP
+        integration at Jubo Health Technologies.
       </>,
       <>
         I come to products from research: I interview the people who will use something and
@@ -52,7 +53,11 @@ const enVoices: Voice[] = [
         Management from National Taiwan University and am now applying to PhD programs. See my{' '}
         <Link href="/projects">projects</Link>.
       </>,
-      <>Away from work: cafés, photographs, and whichever sport I have not tried yet.</>,
+      <>
+        Away from work: <Link href="/blog/cafes-and-me">cafés</Link>,{' '}
+        <Link href="/blog/photography-and-me">photographs</Link>, and whichever{' '}
+        <Link href="/blog/sports-and-me">sport</Link> I have not tried yet.
+      </>,
     ],
   },
   {
@@ -78,15 +83,20 @@ const zhVoices: Voice[] = [
     label: dictionary.zh.home.voices.researcher,
     paragraphs: [
       <>
-        我研究 <strong>AI 生成的建議如何影響人們看待自己，以及向他人呈現自己</strong>。我開發生成式
-        AI 原型，再透過訪談了解大家的反應。接下來，我想探討這類建議如何
-        <strong>為人保留判斷的空間，也讓人能夠拒絕</strong>。
+        我研究{' '}
+        <strong>AI 系統如何拓展人們所看見的可能性，同時留出空間讓人形成並擁有自己的判斷</strong>
+        。我透過設計研究開發生成式 AI 原型，並以質性研究了解大家的反應。接下來，我想探討將 AI
+        建議設計為<strong>「邀請（invitations）」而非「成品答案」</strong>的潛力。
       </>,
       <>
         我在 2026 年 8 月取得國立臺灣大學資訊管理碩士學位，指導教授為 Nanyi Bi，目前正在申請{' '}
         <strong>2027 年秋季入學的人機互動博士班</strong>。
       </>,
-      <>研究之外，我喜歡逛咖啡廳、觀察路人、拍照，有機會就嘗試新的運動。</>,
+      <>
+        研究之外，我喜歡<Link href="/blog/cafes-and-me">逛咖啡廳</Link>、觀察路人、
+        <Link href="/blog/photography-and-me">拍照</Link>，有機會就
+        <Link href="/blog/sports-and-me">嘗試新的運動</Link>。
+      </>,
     ],
   },
   {
@@ -94,14 +104,19 @@ const zhVoices: Voice[] = [
     label: dictionary.zh.home.voices.industry,
     paragraphs: [
       <>
-        除了研究，我也做過前端開發：在 LINE Taiwan 參與 LINE
-        TODAY，在均一教育平台開發給老師用的工具，也曾在 Jubo Health 實習，負責訂單流程自動化。
+        除了研究，我也做過軟體開發：在 LINE Taiwan 參與 LINE
+        TODAY，在均一教育平台開發給老師用的工具，也曾在智齡科技（Jubo Health
+        Technologies）實習，開發與 SAP 整合的 CRM 功能。
       </>,
       <>
         我從研究切入產品：在決定要做什麼之前，我會先訪談未來的使用者，並做出原型。我擁有國立臺灣大學資訊管理碩士學位，目前正在申請博士班。歡迎看看我的
         <Link href="/projects">專案</Link>。
       </>,
-      <>工作以外：咖啡廳、照片，還有我還沒試過的運動。</>,
+      <>
+        工作以外：<Link href="/blog/cafes-and-me">咖啡廳</Link>、
+        <Link href="/blog/photography-and-me">照片</Link>，還有我還沒試過的
+        <Link href="/blog/sports-and-me">運動</Link>。
+      </>,
     ],
   },
   {

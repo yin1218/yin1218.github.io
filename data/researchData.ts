@@ -3,7 +3,7 @@ const researchInterests = [
   {
     title: 'Human-centered AI',
     description:
-      'Designing and studying AI tools that support people’s ideas and everyday decisions, including self-presentation.',
+      'Designing and studying AI suggestions as invitations rather than finished answers—supporting independent judgment, criterion formation, and self-presentation.',
   },
   {
     title: 'Cross-cultural communication',

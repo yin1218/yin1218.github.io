@@ -1,7 +1,7 @@
 // Traditional Chinese (Taiwan) counterpart of data/nowData.ts (same order, same lanes).
 import type { NowItem } from '../nowData'
 
-export const nowUpdated = { iso: '2026-11', label: '2026 年 11 月' }
+export const nowUpdated = { iso: '2026-12', label: '2026 年 12 月' }
 
 export const nowItems: NowItem[] = [
   {
@@ -15,7 +15,7 @@ export const nowItems: NowItem[] = [
     lane: 'work',
     label: '開發中',
     glyph: 'spinner',
-    text: '國科會補助計畫的研究系統',
+    text: '以 AI 代理人引導漢字創造力訓練的系統與實驗',
     detail: '於臺師大擔任 Nian-Shing Chen 的專任研究助理 · 2026 年 11 月起',
   },
   {
