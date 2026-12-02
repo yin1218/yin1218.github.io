@@ -72,8 +72,9 @@ export default function SportsEssay({ locale }: { locale: Locale }) {
       <SportsList sports={nextSports} />
       <p className="sports-invite">
         If one of these is on your list too, you already do it and are happy to take a beginner
-        along, or you have other ideas, <Link href={`mailto:${siteMetadata.email}`}>write to me</Link>
-        . I would love to try it together.
+        along, or you have other ideas,{' '}
+        <Link href={`mailto:${siteMetadata.email}`}>write to me</Link>. I would love to try it
+        together.
       </p>
 
       <Link className="project-link" href="/misc">
