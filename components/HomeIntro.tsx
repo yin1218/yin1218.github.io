@@ -9,26 +9,28 @@ import { useLocale } from './useLocale'
 
 // The same person introduced to three readers. Switching the reader rewrites the
 // introduction, which is a small version of what I study: self-presentation.
-type Voice = { id: string; label: string; paragraphs: ReactNode[] }
+type Voice = { id: string; label: string; paragraphs: ReactNode[]; paragraphIds?: string[] }
 
 const enVoices: Voice[] = [
   {
     id: 'researcher',
     label: dictionary.en.home.voices.researcher,
+    paragraphIds: ['technical-background', 'research', 'education', 'observations'],
     paragraphs: [
       <>
-        I study{' '}
-        <strong>
-          how AI systems can expand what people see as possible while leaving room to form and own
-          their judgment
-        </strong>
-        . Using research through design, I build generative AI prototypes and use qualitative
-        studies to learn how people respond to them. Next, I want to explore the potential of
-        designing AI suggestions as <strong>invitations instead of finished answers</strong>.
+        I build web applications and generative AI prototypes. My software development experience
+        includes frontend work at LINE Taiwan and Junyi Academy, and CRM development with SAP
+        integration at Jubo Health Technologies.
+      </>,
+      <>
+        My research focuses on how people interpret AI-generated suggestions about themselves and
+        decide what to accept, revise, or reject. For my master’s thesis, I built a system that
+        generated descriptions and images from personal material, then studied people’s responses
+        through think-aloud sessions and thematic analysis.
       </>,
       <>
         I completed my master’s degree in Information Management at National Taiwan University in
-        August 2026 under the supervision of Nanyi Bi. I am applying to{' '}
+        August 2026, advised by Nanyi Bi. I’m currently applying to{' '}
         <strong>PhD programs in human–computer interaction for fall 2027</strong>.
       </>,
       <>
@@ -154,7 +156,10 @@ export default function HomeIntro() {
     <div className="home-intro">
       <div key={voice.id} className="home-voice" aria-live="polite">
         {voice.paragraphs.map((paragraph, index) => (
-          <p key={ids[index]} id={ids[index]}>
+          <p
+            key={voice.paragraphIds?.[index] ?? ids[index]}
+            id={voice.paragraphIds?.[index] ?? ids[index]}
+          >
             {paragraph}
           </p>
         ))}

@@ -671,30 +671,14 @@ body {
   display: grid;
   gap: 2rem;
 }
-.project-filter {
-  margin: 0 0 2rem;
-}
-/* Cards animate only after the filter is used. On first load they are static: the first
-   card holds the page's largest image, and any entry animation delays that paint. */
-.project-list.is-filtered .project-entry {
-  animation: project-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-}
-@keyframes project-in {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .project-list.is-filtered .project-entry {
-    animation: none;
-  }
-}
 .project-entry {
   display: grid;
   grid-template-columns: 180px minmax(0, 1fr);
   align-items: start;
   gap: 1.75rem;
+}
+.project-entry-text {
+  grid-template-columns: minmax(0, 1fr);
 }
 .project-entry h2 {
   margin: 0.5rem 0;
@@ -712,18 +696,6 @@ body {
   aspect-ratio: 16 / 9;
   object-fit: cover;
   border: 1px solid var(--color-gray-200);
-}
-.project-placeholder {
-  display: grid;
-  place-items: center;
-  background: repeating-linear-gradient(
-    135deg,
-    transparent 0 9px,
-    color-mix(in srgb, currentColor 7%, transparent) 9px 10px
-  );
-  font-family: var(--font-serif, Georgia, serif);
-  font-size: 2rem;
-  color: #bba291;
 }
 .project-link {
   display: inline-block;
