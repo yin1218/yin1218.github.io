@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next'
+import { essays, essayAlternates, blogAlternates } from '@/data/essays'
 import { publicLocales, localizePath } from '@/data/i18n'
 import { publicationDetails } from '@/data/publicationDetails'
 import { absoluteUrl, languageAlternates, pageSEO } from './seo'
@@ -9,17 +10,33 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Include only real pages; omit lastModified rather than claiming every build changes the content.
   // Noindex pages are skipped in every language; each URL lists its language alternates.
   const paths = Object.values(pageSEO)
-    .filter((page) => !('index' in page) || page.index !== false)
+    .filter(
+      (page) => (!('index' in page) || page.index !== false) && !page.path.startsWith('/blog')
+    )
     .map((page) => page.path as string)
   // Every publication has a detail page; only some of them have an entry in pageSEO.
   for (const { id } of publicationDetails) {
     const path = `/publications/${id}`
     if (!paths.includes(path)) paths.push(path)
   }
-  return paths.flatMap((path) =>
+  const pages = paths.flatMap((path) =>
     publicLocales.map((locale) => ({
       url: absoluteUrl(localizePath(path, locale)),
       alternates: { languages: languageAlternates(path) },
     }))
   )
+  return [
+    ...pages,
+    ...(['en', 'zh'] as const).flatMap((locale) => [
+      {
+        url: absoluteUrl(localizePath('/blog', locale)),
+        alternates: { languages: blogAlternates },
+      },
+      ...essays(locale).map((post) => ({
+        url: absoluteUrl(localizePath(`/blog/${post.slug}`, locale)),
+        lastModified: post.date,
+        alternates: { languages: essayAlternates(post.slug) },
+      })),
+    ]),
+  ]
 }

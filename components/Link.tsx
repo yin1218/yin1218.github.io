@@ -74,7 +74,10 @@ const CustomLink = ({ href, analyticsResource, ...rest }: Props) => {
     if (href.includes('/static/')) {
       return <a className="break-words" href={href} {...analytics} {...rest} />
     }
-    const target = localizePath(href, locale)
+    const target = localizePath(
+      href,
+      locale === 'zh' && !/^\/(?:zh\/)?blog(?:[/?#]|$)/.test(href) ? 'en' : locale
+    )
     return <Link className="break-words" href={target} {...analytics} {...rest} />
   }
 

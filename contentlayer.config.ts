@@ -25,8 +25,22 @@ export const Authors = defineDocumentType(() => ({
   },
 }))
 
+export const Blog = defineDocumentType(() => ({
+  name: 'Blog',
+  filePathPattern: 'blog/**/*.mdx',
+  contentType: 'mdx',
+  fields: {
+    slug: { type: 'string', required: true },
+    locale: { type: 'enum', options: ['en', 'zh'], required: true },
+    date: { type: 'date', required: true },
+    title: { type: 'string', required: true },
+    summary: { type: 'string', required: true },
+    draft: { type: 'boolean', default: false },
+  },
+}))
+
 export default makeSource({
   contentDirPath: 'data',
-  documentTypes: [Authors],
+  documentTypes: [Authors, Blog],
   mdx: { remarkPlugins: [remarkGfm], rehypePlugins: [rehypeSlug] },
 })

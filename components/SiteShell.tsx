@@ -1,4 +1,5 @@
 import 'css/tailwind.css'
+import { essays } from '@/data/essays'
 
 import { Space_Grotesk } from 'next/font/google'
 import { Analytics, AnalyticsConfig } from 'pliny/analytics'
@@ -26,6 +27,9 @@ export default function SiteShell({
   children: React.ReactNode
 }) {
   const t = dictionary[locale]
+  const pairedSlugs = essays('en')
+    .filter((post) => essays('zh').some((other) => other.slug === post.slug))
+    .map((post) => post.slug)
   const basePath = process.env.BASE_PATH || ''
 
   return (
@@ -69,9 +73,9 @@ export default function SiteShell({
             {t.skipToContent}
           </a>
           <div className="site-shell">
-            <Sidebar locale={locale} />
+            <Sidebar locale={locale} pairedSlugs={pairedSlugs} />
             <div className="site-content">
-              <Header locale={locale} />
+              <Header locale={locale} pairedSlugs={pairedSlugs} />
               <main id="main-content" tabIndex={-1}>
                 {children}
               </main>

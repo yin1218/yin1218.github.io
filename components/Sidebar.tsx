@@ -6,7 +6,13 @@ import siteMetadata from '@/data/siteMetadata'
 import { Locale } from '@/data/i18n'
 import { dictionary } from '@/data/dictionary'
 
-export default function Sidebar({ locale }: { locale: Locale }) {
+export default function Sidebar({
+  locale,
+  pairedSlugs,
+}: {
+  locale: Locale
+  pairedSlugs: string[]
+}) {
   const t = dictionary[locale]
   return (
     <aside className="site-sidebar" aria-label={t.sidebarLabel}>
@@ -16,7 +22,7 @@ export default function Sidebar({ locale }: { locale: Locale }) {
             {locale === 'zh' ? siteMetadata.nativeName : siteMetadata.author}
           </Link>
           <div className="sidebar-tools">
-            <LanguageSwitch />
+            <LanguageSwitch pairedSlugs={pairedSlugs} />
             <ThemeSwitch />
           </div>
         </div>

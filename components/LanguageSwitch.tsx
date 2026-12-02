@@ -3,14 +3,7 @@
 import { useEffect, useState } from 'react'
 import NextLink from 'next/link'
 import { usePathname } from 'next/navigation'
-import {
-  Locale,
-  htmlLang,
-  localeFromPathname,
-  localizePath,
-  publicLocales,
-  stripLocale,
-} from '@/data/i18n'
+import { Locale, htmlLang, localeFromPathname, localizePath, stripLocale } from '@/data/i18n'
 import { dictionary } from '@/data/dictionary'
 import { track } from './track'
 
@@ -20,7 +13,7 @@ const options: { locale: Locale; label: string }[] = [
 ]
 
 // Text-only switch between the two language versions of the current page.
-export default function LanguageSwitch() {
+export default function LanguageSwitch({ pairedSlugs }: { pairedSlugs: string[] }) {
   const pathname = usePathname()
   const current = localeFromPathname(pathname)
   const path = stripLocale(pathname || '/')
@@ -33,7 +26,7 @@ export default function LanguageSwitch() {
     return () => window.removeEventListener('hashchange', update)
   }, [pathname])
 
-  if (publicLocales.length < 2) return null
+  if (path !== '/blog' && !pairedSlugs.some((slug) => path === `/blog/${slug}`)) return null
 
   return (
     <nav className="language-switch" aria-label={dictionary[current].languageLabel}>
