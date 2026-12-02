@@ -1,12 +1,12 @@
 import { publicationDetails } from './publicationDetails'
-import { showBlog } from './siteFeatures'
+import { showAbout, showBlog } from './siteFeatures'
 
 export const siteLinks = [
   { href: '/', title: 'Home' },
   { href: '/publications', title: 'Publications' },
   { href: '/projects', title: 'Projects' },
   ...(showBlog ? [{ href: '/blog', title: 'Blog' }] : []),
-  { href: '/about', title: 'About' },
+  ...(showAbout ? [{ href: '/about', title: 'About' }] : []),
   { href: '/resume', title: 'CV' },
   { href: '/misc', title: 'Misc.' },
 ]

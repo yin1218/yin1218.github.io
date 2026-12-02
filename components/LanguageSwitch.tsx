@@ -5,6 +5,7 @@ import NextLink from 'next/link'
 import { usePathname } from 'next/navigation'
 import { Locale, htmlLang, localeFromPathname, localizePath, stripLocale } from '@/data/i18n'
 import { dictionary } from '@/data/dictionary'
+import { showLanguageSwitch } from '@/data/siteFeatures'
 import { track } from './track'
 
 const options: { locale: Locale; label: string }[] = [
@@ -26,7 +27,11 @@ export default function LanguageSwitch({ pairedSlugs }: { pairedSlugs: string[] 
     return () => window.removeEventListener('hashchange', update)
   }, [pathname])
 
-  if (path !== '/blog' && !pairedSlugs.some((slug) => path === `/blog/${slug}`)) return null
+  if (
+    !showLanguageSwitch ||
+    (path !== '/blog' && !pairedSlugs.some((slug) => path === `/blog/${slug}`))
+  )
+    return null
 
   return (
     <nav className="language-switch" aria-label={dictionary[current].languageLabel}>

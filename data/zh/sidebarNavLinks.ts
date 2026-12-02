@@ -1,14 +1,14 @@
 // Traditional Chinese (Taiwan) counterpart of data/sidebarNavLinks.ts. Keys of `pageSections`
 // are un-prefixed English paths, so SidebarNavigation can look them up after stripping the locale.
 import { publicationDetails } from './publicationDetails'
-import { showBlog } from '../siteFeatures'
+import { showAbout, showBlog } from '../siteFeatures'
 
 export const siteLinks = [
   { href: '/', title: '首頁' },
   { href: '/publications', title: '學術著作' },
   { href: '/projects', title: '專案' },
   ...(showBlog ? [{ href: '/blog', title: '部落格' }] : []),
-  { href: '/about', title: '關於' },
+  ...(showAbout ? [{ href: '/about', title: '關於' }] : []),
   { href: '/resume', title: '履歷' },
   { href: '/misc', title: '其他' },
 ]

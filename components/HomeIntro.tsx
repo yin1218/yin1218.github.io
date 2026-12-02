@@ -32,9 +32,8 @@ const enVoices: Voice[] = [
         <strong>PhD programs in human–computer interaction for fall 2027</strong>.
       </>,
       <>
-        Outside research, I enjoy <Link href="/blog/cafes-and-me">visiting cafés</Link>,
-        people-watching, <Link href="/blog/photography-and-me">taking photographs</Link>, and{' '}
-        <Link href="/blog/sports-and-me">trying a new sport</Link> whenever I can.
+        Outside research, I’m a people-watcher, <Link href="/blog/cafes-and-me">café-goer</Link>,{' '}
+        <Link href="/blog/sports-and-me">sports dabbler</Link>, and shower singer.
       </>,
     ],
   },

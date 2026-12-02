@@ -4,6 +4,7 @@ import { selfName } from '@/data/academicData'
 import siteMetadata from '@/data/siteMetadata'
 import { getPublications } from '@/data/localized'
 import { dictionary } from '@/data/dictionary'
+import { showPublicationReadMore } from '@/data/siteFeatures'
 import type { Locale } from '@/data/i18n'
 
 const CJK = /[一-鿿]/
@@ -32,9 +33,13 @@ export default function PublicationList({
             {item.type} · {item.year}
           </p>
           <Heading className="publication-title">
-            <Link href={`/publications/${item.id}`} lang={textLang(item.title)}>
-              {item.title}
-            </Link>
+            {showPublicationReadMore ? (
+              <Link href={`/publications/${item.id}`} lang={textLang(item.title)}>
+                {item.title}
+              </Link>
+            ) : (
+              <span lang={textLang(item.title)}>{item.title}</span>
+            )}
           </Heading>
           {item.originalTitle && (
             <p className="publication-original" lang={textLang(item.originalTitle)}>
@@ -65,9 +70,11 @@ export default function PublicationList({
             </p>
           )}
           <div className="publication-links">
-            <Link className="project-link" href={`/publications/${item.id}`}>
-              {t.readMore}
-            </Link>
+            {showPublicationReadMore && (
+              <Link className="project-link" href={`/publications/${item.id}`}>
+                {t.readMore}
+              </Link>
+            )}
             {item.links?.map((link) => (
               <Link
                 key={link.label}

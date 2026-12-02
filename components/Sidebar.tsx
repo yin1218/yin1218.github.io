@@ -5,6 +5,7 @@ import LanguageSwitch from './LanguageSwitch'
 import siteMetadata from '@/data/siteMetadata'
 import { Locale } from '@/data/i18n'
 import { dictionary } from '@/data/dictionary'
+import { showSidebarTagline } from '@/data/siteFeatures'
 
 export default function Sidebar({
   locale,
@@ -26,7 +27,7 @@ export default function Sidebar({
             <ThemeSwitch />
           </div>
         </div>
-        <p>{t.tagline}</p>
+        {showSidebarTagline && <p>{t.tagline}</p>}
       </div>
       <SidebarNavigation />
     </aside>
