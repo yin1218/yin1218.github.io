@@ -59,6 +59,13 @@ interface Dictionary {
     sportNext: string
     sportSummary: (tried: number, total: number) => string
   }
+  essay: {
+    readingTime: (minutes: number) => string
+    copyLink: string
+    copied: string
+    share: string
+    rss: string
+  }
   portrait: { alt: string; shutter: string; why: string }
   pronunciation: {
     unavailable: string
@@ -190,6 +197,13 @@ const en: Dictionary = {
     sportNext: ' · next on the list',
     sportSummary: (tried, total) => `${tried} of ${total} tried so far.`,
   },
+  essay: {
+    readingTime: (minutes) => `${minutes} min read`,
+    copyLink: 'Copy link',
+    copied: 'Copied',
+    share: 'Share',
+    rss: 'RSS',
+  },
   portrait: {
     alt: 'Portrait of Chien-Yin Wu',
     shutter: 'Press the shutter to see the next photograph',
@@ -319,6 +333,13 @@ const zh: Dictionary = {
     sportTried: ' · 試過了',
     sportNext: ' · 下一個想試',
     sportSummary: (tried, total) => `${total} 項裡，目前試過 ${tried} 項。`,
+  },
+  essay: {
+    readingTime: (minutes) => `約 ${minutes} 分鐘`,
+    copyLink: '複製連結',
+    copied: '已複製',
+    share: '分享',
+    rss: 'RSS',
   },
   portrait: {
     alt: '巫芊瑩的個人照',

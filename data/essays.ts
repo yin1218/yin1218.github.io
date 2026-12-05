@@ -20,6 +20,10 @@ export function essays(locale: Locale): Blog[] {
 export function essay(slug: string, locale: Locale) {
   return essays(locale).find((post) => post.slug === slug)
 }
+/** Minutes to read a post, and the language it is written in (computed in contentlayer.config.ts). */
+export function readingTime(post: Blog) {
+  return post.readingTime as { minutes: number; cjk: number; words: number; lang: Locale }
+}
 /** `pageSections` entries for the posts with at least two h2 headings, keyed by un-prefixed path. */
 export function essaySections(locale: Locale): Record<string, { id: string; title: string }[]> {
   return Object.fromEntries(

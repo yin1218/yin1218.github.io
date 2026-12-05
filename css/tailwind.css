@@ -2452,6 +2452,53 @@ html {
   }
 }
 
+/* Reading time after a title in the /blog list. */
+.essay-list-meta {
+  margin-left: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+/* Copy link, Share, RSS at the end of a post. */
+.essay-share {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.25rem;
+  margin-top: 2.5rem;
+  font-size: 0.8rem;
+}
+.essay-share :is(a, button),
+.academic-prose .essay-share a {
+  padding: 0;
+  font: inherit;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 5px;
+  text-decoration-color: #927a69;
+  cursor: pointer;
+}
+.essay-share :is(a, button):hover,
+.academic-prose .essay-share a:hover {
+  color: #93442f;
+}
+.dark .essay-share :is(a, button):hover,
+.dark .academic-prose .essay-share a:hover {
+  color: #dfaa92;
+}
+@media (max-width: 767px) {
+  .essay-share :is(a, button) {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
+@media print {
+  .essay-share {
+    display: none;
+  }
+}
+
 .academic-prose ul.sports-list {
   list-style: none;
   padding-left: 0;

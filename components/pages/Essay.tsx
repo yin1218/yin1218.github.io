@@ -5,7 +5,8 @@ import StructuredData from '@/components/StructuredData'
 import { absoluteUrl } from 'app/seo'
 import { htmlLang, localizePath } from '@/data/i18n'
 import { dictionary } from '@/data/dictionary'
-import { essaySections } from '@/data/essays'
+import { essaySections, feedPath, readingTime } from '@/data/essays'
+import EssayShare from '@/components/EssayShare'
 
 export default function EssayPage({ post }: { post: Blog }) {
   const url = absoluteUrl(localizePath(`/blog/${post.slug}`, post.locale))
@@ -25,6 +26,26 @@ export default function EssayPage({ post }: { post: Blog }) {
         </ol>
       </nav>
     ) : null
+  // Labels follow the language the post is written in, which is not always its locale.
+  const reading = readingTime(post)
+  const t = dictionary[reading.lang].essay
+  const EssayReadingTime = () => (
+    <span lang={htmlLang[reading.lang]}>{t.readingTime(reading.minutes)}</span>
+  )
+  const EssayMeta = () => (
+    <p className="essay-meta">
+      <EssayReadingTime />
+    </p>
+  )
+  const Share = () => (
+    <EssayShare
+      url={url}
+      title={post.title}
+      feed={feedPath(post.locale)}
+      lang={htmlLang[reading.lang]}
+      labels={{ copyLink: t.copyLink, copied: t.copied, share: t.share, rss: t.rss }}
+    />
+  )
   return (
     <>
       <StructuredData
@@ -37,12 +58,22 @@ export default function EssayPage({ post }: { post: Blog }) {
           inLanguage: htmlLang[post.locale],
           url,
           author: { '@type': 'Person', name: 'Chien-Yin Wu' },
+          timeRequired: `PT${reading.minutes}M`,
         }}
       />
       <article className="academic-document academic-prose">
         <p className="eyebrow">{post.locale === 'zh' ? '研究之外' : 'Beyond research'}</p>
         <h1>{post.title}</h1>
-        <MDXLayoutRenderer code={post.body.code} components={{ ...components, EssayToc }} />
+        <MDXLayoutRenderer
+          code={post.body.code}
+          components={{
+            ...components,
+            EssayToc,
+            EssayMeta,
+            EssayReadingTime,
+            EssayShare: Share,
+          }}
+        />
       </article>
     </>
   )

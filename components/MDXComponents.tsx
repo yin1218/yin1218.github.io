@@ -12,6 +12,9 @@ export const components: MDXComponents = {
   Image,
   a: CustomLink,
   table: TableWrapper,
-  // Inserted into every MDX file by remarkEssayToc; only essay pages give it something to show.
+  // Inserted into every MDX file by remarkEssayParts; only essay pages give them something to show.
   EssayToc: () => null,
+  EssayMeta: () => null,
+  EssayReadingTime: () => null,
+  EssayShare: () => null,
 }
