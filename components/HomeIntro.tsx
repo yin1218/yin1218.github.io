@@ -15,23 +15,37 @@ const enVoices: Voice[] = [
   {
     id: 'researcher',
     label: dictionary.en.home.voices.researcher,
-    paragraphIds: ['technical-background', 'research', 'education', 'observations'],
+    paragraphIds: ['research', 'methods', 'education', 'technical-background', 'observations'],
     paragraphs: [
       <>
-        I build web applications and generative AI prototypes. My software development experience
-        includes frontend work at LINE Taiwan and Junyi Academy, and CRM development with SAP
-        integration at Jubo Health Technologies.
+        Hi there! Thanks for visiting. I’m curious about{' '}
+        <strong>
+          how AI systems can expand what people see as possible while leaving room for them to form
+          and own their judgment
+        </strong>
+        . I care about this because I think AI could bring within reach guidance that once depended
+        on who you knew or what you could afford, but only if people have room to weigh what it
+        offers.
       </>,
       <>
-        My research focuses on how people interpret AI-generated suggestions about themselves and
-        decide what to accept, revise, or reject. For my master’s thesis, I built a system that
-        generated descriptions and images from personal material, then studied people’s responses
-        through think-aloud sessions and thematic analysis.
+        Working in human–AI interaction, I have so far used <strong>research through design</strong>{' '}
+        to build generative AI tools for self-presentation and study, qualitatively, how people
+        respond. Next I want to take this question out of the lab and into the everyday settings
+        where people use AI, with mixed-methods and participatory approaches.
       </>,
       <>
-        I completed my master’s degree in Information Management at National Taiwan University in
-        August 2026, advised by Nanyi Bi. I’m currently applying to{' '}
-        <strong>PhD programs in human–computer interaction for fall 2027</strong>.
+        I hold bachelor’s and master’s degrees in Information Management from National Taiwan
+        University (NTU), with an undergraduate minor in Philosophy. I finished my master’s in
+        August 2026, advised by Nanyi Bi, and I’m now a research assistant, full-time at National
+        Taiwan Normal University and part-time at NTU.{' '}
+        <strong>I’m applying to PhD programs in human–computer interaction for fall 2027.</strong>{' '}
+        If our interests overlap, I’d love to chat.
+      </>,
+      <>
+        I have also interned as a software developer at{' '}
+        <Link href="https://www.linecorp.com/tw/">LINE Taiwan</Link>,{' '}
+        <Link href="https://www.junyiacademy.org/">Junyi Academy</Link>, and{' '}
+        <Link href="https://www.jubo-health.com/">Jubo Health Technologies</Link>.
       </>,
       <>
         Outside research, I’m a <span aria-hidden="true">👀</span> people-watcher,{' '}
@@ -88,8 +102,9 @@ const zhVoices: Voice[] = [
       <>
         我研究{' '}
         <strong>AI 系統如何拓展人們所看見的可能性，同時留出空間讓人形成並擁有自己的判斷</strong>
-        。我透過設計研究開發生成式 AI 原型，並以質性研究了解大家的反應。接下來，我想探討將 AI
-        建議設計為<strong>「邀請（invitations）」而非「成品答案」</strong>的潛力。
+        。我關心建議是怎麼被提出的：AI
+        的建議是成為人可以回應的對象，還是成為思考離不開的起點。我開發生成式 AI
+        原型，並以質性研究了解大家的反應。
       </>,
       <>
         我在 2026 年 8 月取得國立臺灣大學資訊管理碩士學位，指導教授為 Nanyi Bi，目前正在申請{' '}

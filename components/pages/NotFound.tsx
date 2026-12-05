@@ -41,7 +41,7 @@ export default function NotFoundPage({ locale: initial }: { locale: Locale }) {
         <p className="mb-8">{t.body}</p>
         <Link
           href="/"
-          className="focus:shadow-outline-blue inline rounded-lg border border-transparent bg-blue-600 px-4 py-2 text-sm leading-5 font-medium text-white shadow-xs transition-colors duration-150 hover:bg-blue-700 focus:outline-hidden dark:hover:bg-blue-500"
+          className="focus-visible:outline-primary-500 dark:focus-visible:outline-primary-400 inline rounded-lg border border-transparent bg-blue-600 px-4 py-2 text-sm leading-5 font-medium text-white shadow-xs transition-colors duration-150 hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 dark:hover:bg-blue-500"
         >
           {t.back}
         </Link>
