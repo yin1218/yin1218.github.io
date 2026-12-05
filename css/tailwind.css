@@ -2488,18 +2488,43 @@ html {
   min-height: 13.5rem;
 }
 /* Emphasis is a marker stroke in the site's terracotta, drawn behind the lower part of the text.
-   Weight and darker ink carry the emphasis too, so it never depends on the tint alone. */
+   Weight and darker ink carry the emphasis too, so it never depends on the tint alone.
+   The stroke is one flat colour sized to the lower 48% of the line, so that hovering can
+   deepen it and pull it up over the text without moving anything. --home-mark is registered
+   as a colour only so that it can fade; where @property is missing it simply switches. */
+@property --home-mark {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: transparent;
+}
 .home-voice strong {
+  --home-mark: #eacabb;
   padding: 0 0.15em;
-  background: linear-gradient(transparent 52%, #eacabb 52%);
+  background: linear-gradient(var(--home-mark), var(--home-mark)) no-repeat 0 100% / 100% 48%;
   color: #1f2937;
   font-weight: 600;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
 }
 .dark .home-voice strong {
-  background: linear-gradient(transparent 52%, rgb(223 170 146 / 0.32) 52%);
+  --home-mark: rgb(223 170 146 / 0.32);
   color: #f9fafb;
+}
+@media (hover: hover) {
+  .home-voice strong:hover {
+    --home-mark: #e0a88e;
+    background-size: 100% 88%;
+  }
+  .dark .home-voice strong:hover {
+    --home-mark: rgb(204 112 78 / 0.6);
+  }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-voice strong {
+    transition:
+      --home-mark 180ms ease,
+      background-size 180ms ease;
+  }
 }
 .home-profile p.home-voice-note {
   margin-top: 0.75rem;
@@ -2598,18 +2623,21 @@ button.home-portrait-frame {
 
 /* Café atmosphere: chosen in the theme menu. The light sits behind everything, on the page
    background, so it never washes over the portrait or the text. It is a real element
-   (components/CafeGlow.tsx) so it can move: the outer layer leans toward the mouse, the
-   inner one carries the light and drifts on its own. Both overscan the viewport by more
-   than they ever travel (40px drift + 110px pull), so no edge shows.
+   (components/CafeGlow.tsx) so it can move, in three nested layers:
+   - .cafe-glow leans toward the mouse (script);
+   - .cafe-glow-sway drifts left and right;
+   - .cafe-glow-light carries the light and drifts up and down.
+   All overscan the viewport by more than they ever travel (90px + 170px across, 80px + 150px
+   down), so no edge shows. Fixed boxes add no scrollable overflow, so no scrollbars either.
    The light was drawn for a 56px overscan. The gradients below are pinned to that original
-   box (124px inside this one on every side), so growing the overscan did not move them:
-   - linear, 118deg: the gradient line grew by 248px * (sin 118deg + |cos 118deg|) = 335.4px,
-     so a stop at p% becomes calc(p% + 167.7px - p * 335.4px);
+   box (224px inside this one on every side), so growing the overscan did not move them:
+   - linear, 118deg: the gradient line grew by 448px * (sin 118deg + |cos 118deg|) = 605.88px,
+     so a stop at p% becomes calc(p% + 302.94px - p * 605.88px);
    - radial: centres and radii are rebuilt from the original box, --cafe-w by --cafe-h. */
 .cafe-glow {
   display: none;
   position: fixed;
-  inset: -180px;
+  inset: -280px;
   z-index: -1;
   pointer-events: none;
   container-type: size;
@@ -2617,6 +2645,7 @@ button.home-portrait-frame {
 html[data-atmosphere] .cafe-glow {
   display: block;
 }
+.cafe-glow-sway,
 .cafe-glow-light {
   position: absolute;
   inset: 0;
@@ -2625,58 +2654,58 @@ html[data-atmosphere='morning'] .cafe-glow-light {
   background:
     linear-gradient(
       118deg,
-      rgb(255 205 130 / 0.3) 167.7px,
-      rgb(255 205 130 / 0.12) calc(28% + 73.79px),
-      transparent calc(52% - 6.71px)
+      rgb(255 205 130 / 0.3) 302.94px,
+      rgb(255 205 130 / 0.12) calc(28% + 133.29px),
+      transparent calc(52% - 12.12px)
     ),
     repeating-linear-gradient(
       118deg,
-      transparent 167.7px 257.7px,
-      rgb(255 236 200 / 0.16) 257.7px 317.7px
+      transparent 302.94px 392.94px,
+      rgb(255 236 200 / 0.16) 392.94px 452.94px
     );
   mask-image: linear-gradient(
     118deg,
-    #000 167.7px,
-    #000 calc(35% + 50.31px),
-    transparent calc(62% - 40.25px)
+    #000 302.94px,
+    #000 calc(35% + 90.88px),
+    transparent calc(62% - 72.71px)
   );
 }
 /* Fallback: centres are exact, the default farthest-corner radii come out slightly large. */
 html[data-atmosphere='night'] .cafe-glow-light {
   background:
     radial-gradient(
-      circle at calc(82% - 79.36px) calc(8% + 104.16px),
+      circle at calc(82% - 143.36px) calc(8% + 188.16px),
       rgb(255 168 76 / 0.26),
       transparent 38%
     ),
     radial-gradient(
-      circle at calc(12% + 94.24px) calc(70% - 49.6px),
+      circle at calc(12% + 170.24px) calc(70% - 89.6px),
       rgb(255 150 60 / 0.14),
       transparent 34%
     ),
-    radial-gradient(ellipse at 50% calc(120% - 173.6px), rgb(0 0 0 / 0.45), transparent 60%);
+    radial-gradient(ellipse at 50% calc(120% - 313.6px), rgb(0 0 0 / 0.45), transparent 60%);
 }
 /* Exact: the radii the original box gave (farthest corner), spelled out. */
 @supports (width: hypot(1px, 1px)) and (width: 1cqw) {
   html[data-atmosphere='night'] .cafe-glow-light {
-    --cafe-w: calc(100cqw - 248px);
-    --cafe-h: calc(100cqh - 248px);
+    --cafe-w: calc(100cqw - 448px);
+    --cafe-h: calc(100cqh - 448px);
     background:
       radial-gradient(
         circle hypot(0.82 * var(--cafe-w), 0.92 * var(--cafe-h)) at
-          calc(124px + 0.82 * var(--cafe-w)) calc(124px + 0.08 * var(--cafe-h)),
+          calc(224px + 0.82 * var(--cafe-w)) calc(224px + 0.08 * var(--cafe-h)),
         rgb(255 168 76 / 0.26),
         transparent 38%
       ),
       radial-gradient(
         circle hypot(0.88 * var(--cafe-w), 0.7 * var(--cafe-h)) at
-          calc(124px + 0.12 * var(--cafe-w)) calc(124px + 0.7 * var(--cafe-h)),
+          calc(224px + 0.12 * var(--cafe-w)) calc(224px + 0.7 * var(--cafe-h)),
         rgb(255 150 60 / 0.14),
         transparent 34%
       ),
       radial-gradient(
         ellipse calc(0.70711 * var(--cafe-w)) calc(1.69706 * var(--cafe-h)) at
-          50% calc(124px + 1.2 * var(--cafe-h)),
+          50% calc(224px + 1.2 * var(--cafe-h)),
         rgb(0 0 0 / 0.45),
         transparent 60%
       );
@@ -2688,41 +2717,61 @@ html[data-atmosphere='morning'] body {
 html[data-atmosphere='night'] body {
   background-color: #17110d;
 }
-html[data-atmosphere] body {
-  transition: background-color 0.8s ease;
-}
 @media (prefers-reduced-motion: no-preference) {
+  html[data-atmosphere] body {
+    transition: background-color 0.8s ease;
+  }
   html[data-atmosphere] .cafe-glow,
+  html[data-atmosphere] .cafe-glow-sway,
   html[data-atmosphere] .cafe-glow-light {
     will-change: transform;
   }
+  /* The drift is two plain swings, one per axis, on different clocks: across in 7s (9s at
+     night), up and down in 5.6s (7.2s). Each eases like a sine, and they never line up, so
+     the light wanders a wide loop that keeps changing instead of pacing one line. The
+     negative delays start it mid-swing rather than in a corner. */
+  html[data-atmosphere='morning'] .cafe-glow-sway {
+    animation: cafe-drift-x 3.5s cubic-bezier(0.37, 0, 0.63, 1) -1.75s infinite alternate;
+  }
+  html[data-atmosphere='night'] .cafe-glow-sway {
+    animation: cafe-drift-x 4.5s cubic-bezier(0.37, 0, 0.63, 1) -2.25s infinite alternate;
+  }
+  /* The fade-in has its own name per atmosphere on purpose. Under one shared name, going
+     from one café to the other kept the finished animation, so the new light appeared at
+     full strength at once: the morning blinds stood as pale stripes on the still-dark page
+     while its background faded. A new name restarts the fade, and its held start lets the
+     page colour get there first. */
   html[data-atmosphere='morning'] .cafe-glow-light {
     animation:
-      cafe-light-in 1.2s ease-out both,
-      cafe-drift 8s ease-in-out infinite alternate;
+      cafe-morning-in 1.5s ease-out both,
+      cafe-drift-y 2.8s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
   }
   html[data-atmosphere='night'] .cafe-glow-light {
     animation:
-      cafe-light-in 1.2s ease-out both,
-      cafe-flicker 6s 1.2s ease-in-out infinite,
-      cafe-drift 10s ease-in-out infinite alternate;
+      cafe-night-in 1.5s ease-out both,
+      cafe-flicker 6s 1.5s ease-in-out infinite,
+      cafe-drift-y 3.6s cubic-bezier(0.37, 0, 0.63, 1) infinite alternate;
   }
-  @keyframes cafe-light-in {
-    from { opacity: 0; }
-    to { opacity: 1; }
+  @keyframes cafe-morning-in {
+    0%, 25% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes cafe-night-in {
+    0%, 25% { opacity: 0; }
+    100% { opacity: 1; }
   }
   @keyframes cafe-flicker {
     0%, 100% { opacity: 1; }
     45% { opacity: 0.88; }
     60% { opacity: 0.96; }
   }
-  /* Light shifting in a room: an uneven sweep of +-40px by +-28px, there and back
-     (alternate), so one full cycle is 16s in the morning and 20s at night. */
-  @keyframes cafe-drift {
-    0% { translate: -40px -10px; }
-    30% { translate: -12px 28px; }
-    64% { translate: 20px -28px; }
-    100% { translate: 40px 12px; }
+  @keyframes cafe-drift-x {
+    from { translate: -90px 0; }
+    to { translate: 90px 0; }
+  }
+  @keyframes cafe-drift-y {
+    from { translate: 0 -80px; }
+    to { translate: 0 80px; }
   }
 }
 

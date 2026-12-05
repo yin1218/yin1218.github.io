@@ -3,12 +3,12 @@
 import { useEffect, useRef } from 'react'
 import { useAtmosphere } from './useAtmosphere'
 
-// The café light itself (see "Café atmosphere" in tailwind.css). CSS gives it a slow idle
-// drift; this adds a calm, lagging pull toward the mouse on top of that. The pull is a
-// transform on the outer layer only, so it never repaints the gradients.
-const PULL_X = 110 // px the light can lean toward the pointer, at the viewport edge
-const PULL_Y = 75
-const FOLLOW_MS = 280 // easing time constant while the pointer is moving
+// The café light itself (see "Café atmosphere" in tailwind.css). CSS gives it an idle drift
+// on the two inner layers (one per axis); this adds a lagging pull toward the mouse on top
+// of that. The pull is a transform on the outer layer only, so it never repaints the gradients.
+const PULL_X = 170 // px the light can lean toward the pointer, at the viewport edge
+const PULL_Y = 150
+const FOLLOW_MS = 200 // easing time constant while the pointer is moving
 const SETTLE_MS = 1100 // slower ease back to rest
 const REST_AFTER_MS = 1600 // pointer idle this long: let go and settle back into the drift
 
@@ -96,7 +96,9 @@ export default function CafeGlow() {
 
   return (
     <div ref={ref} className="cafe-glow" aria-hidden="true">
-      <div className="cafe-glow-light" />
+      <div className="cafe-glow-sway">
+        <div className="cafe-glow-light" />
+      </div>
     </div>
   )
 }
