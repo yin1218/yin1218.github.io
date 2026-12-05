@@ -1,5 +1,5 @@
 import { allBlogs, type Blog } from 'contentlayer/generated'
-import { Locale, htmlLang, localizePath } from '@/data/i18n'
+import { Locale, htmlLang, localizePath, publicLocales } from '@/data/i18n'
 import { absoluteUrl, getPageSEO, siteTitle } from 'app/seo'
 
 const published = allBlogs.filter((post) => !post.draft)
@@ -22,7 +22,7 @@ export function essay(slug: string, locale: Locale) {
 }
 export function essayAlternates(slug: string) {
   const en = essay(slug, 'en')
-  const zh = essay(slug, 'zh')
+  const zh = publicLocales.includes('zh') && essay(slug, 'zh')
   const path = `/blog/${slug}`
   return {
     ...(en && { en: absoluteUrl(path), 'x-default': absoluteUrl(path) }),
@@ -31,7 +31,7 @@ export function essayAlternates(slug: string) {
 }
 export const blogAlternates = {
   en: absoluteUrl('/blog'),
-  [htmlLang.zh]: absoluteUrl('/zh/blog'),
+  ...(publicLocales.includes('zh') && { [htmlLang.zh]: absoluteUrl('/zh/blog') }),
   'x-default': absoluteUrl('/blog'),
 }
 const escapeXml = (s: string) =>

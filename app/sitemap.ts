@@ -27,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   )
   return [
     ...pages,
-    ...(['en', 'zh'] as const).flatMap((locale) => [
+    ...publicLocales.flatMap((locale) => [
       {
         url: absoluteUrl(localizePath('/blog', locale)),
         alternates: { languages: blogAlternates },

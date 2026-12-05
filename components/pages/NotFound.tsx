@@ -3,14 +3,18 @@
 import { useEffect, useState } from 'react'
 import { track } from '@/components/track'
 import Link from '@/components/Link'
-import { Locale, htmlLang, localeFromPathname } from '@/data/i18n'
+import { Locale, htmlLang, localeFromPathname, publicLocales } from '@/data/i18n'
 import { dictionary } from '@/data/dictionary'
 
 // GitHub Pages serves the one exported 404.html for every unknown URL, including those under
 // /zh, so the text switches to the language of the address once the page is in the browser.
 export default function NotFoundPage({ locale: initial }: { locale: Locale }) {
   const [locale, setLocale] = useState(initial)
-  useEffect(() => setLocale(localeFromPathname(window.location.pathname)), [])
+  useEffect(() => {
+    // A hidden language's addresses get the default-language page.
+    const fromPath = localeFromPathname(window.location.pathname)
+    if (publicLocales.includes(fromPath)) setLocale(fromPath)
+  }, [])
   // The address that failed and, for links within the site, the page it was linked from.
   useEffect(() => {
     const { pathname, origin } = window.location
