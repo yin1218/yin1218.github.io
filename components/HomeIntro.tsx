@@ -15,10 +15,19 @@ const enVoices: Voice[] = [
   {
     id: 'researcher',
     label: dictionary.en.home.voices.researcher,
-    paragraphIds: ['research', 'methods', 'education', 'technical-background', 'observations'],
+    paragraphIds: [
+      'greeting',
+      'research',
+      'methods',
+      'education',
+      'technical-background',
+      'observations',
+    ],
     paragraphs: [
+      <>Hi there! Thanks for visiting :)</>,
       <>
-        Hi there! Thanks for visiting. I’m curious about{' '}
+        I work in human–computer interaction, with a focus on human–AI interaction. I’m curious
+        about{' '}
         <strong>
           how AI systems can expand what people see as possible while leaving room for them to form
           and own their judgment
@@ -28,10 +37,11 @@ const enVoices: Voice[] = [
         offers.
       </>,
       <>
-        Working in human–AI interaction, I have so far used <strong>research through design</strong>{' '}
-        to build generative AI tools for self-presentation and study, qualitatively, how people
-        respond. Next I want to take this question out of the lab and into the everyday settings
-        where people use AI, with mixed-methods and participatory approaches.
+        So far I’ve used <strong>research through design</strong> to build generative AI tools for
+        self-presentation, and learned how people use them through interviews and think-aloud
+        sessions. Next I want to take this question out of the lab and into the everyday settings
+        where people use AI, with mixed-methods, participatory, or any other approach that helps the
+        question grow.
       </>,
       <>
         I hold bachelor’s and master’s degrees in Information Management from National Taiwan
@@ -39,7 +49,7 @@ const enVoices: Voice[] = [
         August 2026, advised by Nanyi Bi, and I’m now a research assistant, full-time at National
         Taiwan Normal University and part-time at NTU.{' '}
         <strong>I’m applying to PhD programs in human–computer interaction for fall 2027.</strong>{' '}
-        If our interests overlap, I’d love to chat.
+        If our interests overlap, feel free to reach out :)
       </>,
       <>
         I have also interned as a software developer at{' '}
@@ -48,10 +58,10 @@ const enVoices: Voice[] = [
         <Link href="https://www.jubo-health.com/">Jubo Health Technologies</Link>.
       </>,
       <>
-        Outside research, I’m a <span aria-hidden="true">👀</span> people-watcher,{' '}
-        <span aria-hidden="true">☕</span> <Link href="/blog/cafes-and-me">café-goer</Link>,{' '}
-        <span aria-hidden="true">🤸</span> <Link href="/blog/sports-and-me">sports dabbler</Link>,
-        and <span aria-hidden="true">🚿</span> shower singer.
+        Outside research, I’m a <span aria-hidden="true">☕</span>{' '}
+        <Link href="/blog/cafes-and-me">café-goer</Link>, <span aria-hidden="true">🤸</span>{' '}
+        <Link href="/blog/sports-and-me">sports dabbler</Link>, <span aria-hidden="true">👀</span>{' '}
+        people-watcher, and <span aria-hidden="true">🚿</span> shower singer.
       </>,
     ],
   },
