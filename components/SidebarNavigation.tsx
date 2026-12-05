@@ -9,13 +9,22 @@ import { stripLocale } from '@/data/i18n'
 import { dictionary } from '@/data/dictionary'
 import { useLocale } from './useLocale'
 
-export default function SidebarNavigation({ onNavigate }: { onNavigate?: () => void }) {
+export type PageSections = Record<string, { id: string; title: string }[]>
+
+export default function SidebarNavigation({
+  onNavigate,
+  postSections,
+}: {
+  onNavigate?: () => void
+  /** Blog posts' headings, read from the posts themselves (see `essaySections`). */
+  postSections: PageSections
+}) {
   const locale = useLocale()
   const t = dictionary[locale]
   const { pageSections, siteLinks } = locale === 'zh' ? zhLinks : enLinks
   // Section lookups and active-link checks use the un-prefixed path.
   const pathname = stripLocale(usePathname() || '/')
-  const sections = pageSections[pathname]
+  const sections = pageSections[pathname] ?? postSections[pathname]
   const [activeSection, setActiveSection] = useState('')
 
   useEffect(() => {
@@ -64,8 +73,10 @@ export default function SidebarNavigation({ onNavigate }: { onNavigate?: () => v
             aria-current={
               pathname === link.href ||
               (link.href !== '/' && pathname.startsWith(`${link.href}/`)) ||
-              // Essays belong to Misc.
-              (link.href === '/misc' && /^\/blog(\/|$)/.test(pathname))
+              // Blog posts fall back to Misc. only while the Blog link is hidden.
+              (link.href === '/misc' &&
+                !siteLinks.some((item) => item.href === '/blog') &&
+                /^\/blog(\/|$)/.test(pathname))
                 ? 'page'
                 : undefined
             }

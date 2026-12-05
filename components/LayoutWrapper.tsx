@@ -16,7 +16,7 @@ const LayoutWrapper = ({ children }: Props) => {
   return (
     <SectionContainer>
       <div className={`${inter.className} flex h-screen flex-col justify-between font-sans`}>
-        <Header locale="en" pairedSlugs={[]} />
+        <Header locale="en" pairedSlugs={[]} postSections={{}} />
         <main className="mb-auto">{children}</main>
         <Footer locale="en" />
       </div>

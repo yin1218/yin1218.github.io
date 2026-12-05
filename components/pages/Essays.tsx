@@ -3,8 +3,8 @@ import { essays, feedPath } from '@/data/essays'
 import { Locale } from '@/data/i18n'
 
 const copy = {
-  en: { eyebrow: 'Beyond research', title: 'Essays', subscribe: 'Subscribe via RSS' },
-  zh: { eyebrow: '研究之外', title: '隨筆', subscribe: '訂閱 RSS' },
+  en: { eyebrow: 'Beyond research', title: 'Blog', subscribe: 'Subscribe via RSS' },
+  zh: { eyebrow: '研究之外', title: '部落格', subscribe: '訂閱 RSS' },
 }
 export default function EssaysPage({ locale }: { locale: Locale }) {
   const t = copy[locale]

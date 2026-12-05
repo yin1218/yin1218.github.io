@@ -2,11 +2,11 @@
 
 import { Dialog, DialogPanel, DialogTitle } from '@headlessui/react'
 import { useState } from 'react'
-import SidebarNavigation from './SidebarNavigation'
+import SidebarNavigation, { type PageSections } from './SidebarNavigation'
 import { useLocale } from './useLocale'
 import { dictionary } from '@/data/dictionary'
 
-export default function MobileNav() {
+export default function MobileNav({ postSections }: { postSections: PageSections }) {
   const [open, setOpen] = useState(false)
   const t = dictionary[useLocale()]
   const close = () => setOpen(false)
@@ -60,7 +60,7 @@ export default function MobileNav() {
               </svg>
             </button>
           </div>
-          <SidebarNavigation onNavigate={close} />
+          <SidebarNavigation onNavigate={close} postSections={postSections} />
         </DialogPanel>
       </Dialog>
     </>

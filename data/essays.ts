@@ -20,6 +20,14 @@ export function essays(locale: Locale): Blog[] {
 export function essay(slug: string, locale: Locale) {
   return essays(locale).find((post) => post.slug === slug)
 }
+/** `pageSections` entries for the posts with at least two h2 headings, keyed by un-prefixed path. */
+export function essaySections(locale: Locale): Record<string, { id: string; title: string }[]> {
+  return Object.fromEntries(
+    essays(locale)
+      .filter((post) => post.toc.length >= 2)
+      .map((post) => [`/blog/${post.slug}`, post.toc])
+  )
+}
 export function essayAlternates(slug: string) {
   const en = essay(slug, 'en')
   const zh = publicLocales.includes('zh') && essay(slug, 'zh')

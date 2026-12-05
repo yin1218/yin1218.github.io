@@ -142,6 +142,96 @@
   @apply no-underline;
 }
 
+/* Footnotes and citations in essays: smaller and quieter than the text they support. */
+.academic-prose .footnotes {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-color: #d5cabe;
+  color: var(--text-muted);
+}
+.dark .academic-prose .footnotes {
+  border-color: #575149;
+}
+/* GFM labels the section for screen readers only. */
+.academic-prose .footnotes > h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.academic-prose .footnotes :is(p, li) {
+  font-size: 0.8rem;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.academic-prose .footnotes li + li {
+  margin-top: 0.3rem;
+}
+.academic-prose .footnotes li {
+  scroll-margin-top: 2rem;
+}
+.academic-prose .footnotes li:target {
+  color: var(--text-secondary);
+}
+.academic-prose .footnotes a:not(.data-footnote-backref) {
+  color: inherit;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.academic-prose .footnotes a:not(.data-footnote-backref):hover {
+  color: #93442f;
+}
+.dark .academic-prose .footnotes a:not(.data-footnote-backref):hover {
+  color: #dfaa92;
+}
+/* The return arrow is redrawn with a text-style selector, so it never shows as an emoji. */
+.academic-prose a.data-footnote-backref {
+  font-size: 0;
+  text-decoration: none;
+}
+.academic-prose a.data-footnote-backref::before {
+  content: '\21A9\FE0E';
+  font-size: 0.8rem;
+}
+.academic-prose a.data-footnote-backref sup {
+  font-size: 0.6rem;
+}
+.academic-prose sup {
+  font-size: 0.7em;
+  line-height: 0;
+}
+.academic-prose sup a[data-footnote-ref] {
+  padding: 0 0.12em;
+  font-weight: 500;
+  text-decoration: none;
+  scroll-margin-top: 6rem;
+}
+.academic-prose sup a[data-footnote-ref]:hover {
+  text-decoration: underline;
+}
+.academic-prose blockquote:not(.essay-quote) {
+  margin: 1rem 0;
+  padding-left: 1rem;
+  border-left: 2px solid #bba291;
+  color: var(--text-secondary);
+}
+.academic-prose blockquote:not(.essay-quote) :is(p, li) {
+  font-size: 0.875rem;
+  line-height: 1.75;
+}
+/* Reading lists that close an essay. */
+.academic-prose h2:is(#reading, #延伸閱讀) + ul {
+  color: var(--text-secondary);
+}
+.academic-prose h2:is(#reading, #延伸閱讀) + ul li {
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
 .csl-entry {
   @apply my-5;
 }
@@ -2316,6 +2406,50 @@ html {
   margin-top: 0.75rem;
   font-size: 0.8rem;
   color: var(--text-muted);
+}
+/* Section list inside the article, for widths where the sidebar's own list is behind the menu. */
+.essay-toc {
+  margin: 1.5rem 0 2rem;
+  padding: 0.9rem 0 1rem;
+  border-block: 1px solid #d5cabe;
+}
+.dark .essay-toc {
+  border-color: #575149;
+}
+.essay-toc .eyebrow {
+  font-size: 0.6rem;
+}
+.academic-prose .essay-toc ol {
+  margin-top: 0.4rem;
+  padding: 0;
+  list-style: none;
+}
+.academic-prose .essay-toc li {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.academic-prose .essay-toc a {
+  display: block;
+  padding: 0.3rem 0;
+  color: var(--text-secondary);
+  text-decoration: none;
+}
+.academic-prose .essay-toc a:hover {
+  color: #93442f;
+}
+.dark .academic-prose .essay-toc a:hover {
+  color: #dfaa92;
+}
+@media (min-width: 1024px) {
+  .essay-toc {
+    display: none;
+  }
+}
+@media print {
+  .essay-toc {
+    display: none;
+  }
 }
 
 .academic-prose ul.sports-list {

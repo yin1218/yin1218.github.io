@@ -1,6 +1,6 @@
 import Link from './Link'
 import ThemeSwitch from './ThemeSwitch'
-import SidebarNavigation from './SidebarNavigation'
+import SidebarNavigation, { type PageSections } from './SidebarNavigation'
 import LanguageSwitch from './LanguageSwitch'
 import siteMetadata from '@/data/siteMetadata'
 import { Locale } from '@/data/i18n'
@@ -10,9 +10,11 @@ import { showSidebarTagline } from '@/data/siteFeatures'
 export default function Sidebar({
   locale,
   pairedSlugs,
+  postSections,
 }: {
   locale: Locale
   pairedSlugs: string[]
+  postSections: PageSections
 }) {
   const t = dictionary[locale]
   return (
@@ -29,7 +31,7 @@ export default function Sidebar({
         </div>
         {showSidebarTagline && <p>{t.tagline}</p>}
       </div>
-      <SidebarNavigation />
+      <SidebarNavigation postSections={postSections} />
     </aside>
   )
 }

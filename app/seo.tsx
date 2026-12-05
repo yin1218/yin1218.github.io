@@ -47,9 +47,9 @@ export const pageSEO = {
   },
   blog: {
     path: '/blog',
-    title: 'Essays',
+    title: 'Blog',
     description:
-      'Essays by Chien-Yin Wu (巫芊瑩) beyond research: on cafés, photography, and trying new sports.',
+      'Blog of Chien-Yin Wu (巫芊瑩) beyond research: on cafés, photography, and trying new sports.',
   },
   cafes: {
     path: '/blog/cafes-and-me',
@@ -127,8 +127,8 @@ export const pageSEOzh: { [K in keyof typeof pageSEO]: PageSEO } = {
   },
   blog: {
     path: '/blog',
-    title: '隨筆',
-    description: '巫芊瑩（Chien-Yin Wu）研究以外的隨筆：寫咖啡廳、攝影，還有嘗試新的運動。',
+    title: '部落格',
+    description: '巫芊瑩（Chien-Yin Wu）研究以外的部落格：寫咖啡廳、攝影，還有嘗試新的運動。',
   },
   cafes: {
     path: '/blog/cafes-and-me',
