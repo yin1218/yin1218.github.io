@@ -20,14 +20,14 @@ export const publicationDetails: PublicationDetail[] = [
     shortTitle: 'AI-generated self-interpretations',
     eyebrow: 'Human-AI interaction · Self-presentation',
     summary:
-      'How people articulate themselves, and anticipate presenting themselves to others, when they read AI-generated interpretations of who they are.',
+      'A generative AI system and a think-aloud study on how people respond to AI-generated interpretations of themselves.',
     description:
       'A master’s thesis study of AI-generated self-interpretations by Chien-Yin Wu and Nanyi Bi; manuscript under review.',
     steps: [
       {
         label: '01 · Build',
         title: 'Generative AI system',
-        text: 'Turns personal material into tags, narratives, and images of the self.',
+        text: 'Developed for the thesis study.',
       },
       {
         label: '02 · Study',
@@ -55,8 +55,7 @@ export const publicationDetails: PublicationDetail[] = [
         nav: 'Research approach',
         title: 'Research approach',
         paragraphs: [
-          'I developed a generative AI system that turns personal material into tags, narratives, and images of the self, and ran a qualitative lab study in which twenty emerging adults thought aloud while reading what the system said about them.',
-          'The analysis describes four overlapping ways participants articulated themselves in response: differentiating, connecting, contextualizing, and comparing. It also separates three things that are easy to treat as one: articulating oneself, accepting an AI output, and anticipating presenting it to others.',
+          'A generative AI system and a think-aloud study on how people respond to AI-generated interpretations of themselves.',
         ],
       },
       {

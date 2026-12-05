@@ -29,10 +29,14 @@ export function GET() {
     '',
     '## Publications',
     '',
-    ...publications.map(
-      (p) =>
-        `- [${p.title}](${absoluteUrl(`/publications/${p.id}`)}): ${p.authors.join(', ')}. ${p.venue}, ${p.year}. ${summary(p.id)}`
-    ),
+    // Work under review is listed without a link: its detail page is noindex.
+    ...publications.map((p) => {
+      const title =
+        p.type === 'Under review'
+          ? p.title
+          : `[${p.title}](${absoluteUrl(`/publications/${p.id}`)})`
+      return `- ${title}: ${p.authors.join(', ')}. ${p.venue}, ${p.year}. ${summary(p.id)}`
+    }),
     '',
     '## Pages',
     '',

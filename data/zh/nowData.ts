@@ -8,7 +8,7 @@ export const nowItems: NowItem[] = [
     lane: 'research',
     label: '研究中',
     glyph: 'caret',
-    text: '人們如何等待 AI 代理人完成交辦的任務',
+    text: '一項進行中的質性研究：人與 AI 代理人的互動',
     detail: '於臺大擔任 Nanyi Bi 的兼任研究助理 · 2026 年 9 月起',
   },
   {

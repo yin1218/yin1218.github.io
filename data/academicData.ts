@@ -137,14 +137,14 @@ export const researchExperience: Experience[] = [
     organization: 'National Taiwan University · Supervisor: Nanyi Bi',
     date: 'September 2026 – January 2027 (expected)',
     description:
-      'Held alongside the full-time position. Conducting interviews and analysis for a qualitative study of how people wait for AI agents to finish delegated tasks.',
+      'Held alongside the full-time position. Conducting interviews and analysis for an ongoing qualitative study of human–AI agent interaction.',
   },
   {
     title: 'Graduate Research Assistant',
     organization: 'National Taiwan University · Advisor: Nanyi Bi',
     date: 'Summer 2024 – August 2026',
     description:
-      'Master’s thesis: developed a three-stage generative AI pipeline (characteristic extraction, narrative generation, and photo-grounded image rendering) and ran a think-aloud lab study with 20 participants, analyzed thematically; the manuscript is under review. Before that, conducted seven hour-long interviews on cross-cultural mingling and built an LLM-supported self-presentation ideation prototype, published at CHI EA 2025.',
+      'Master’s thesis: designed and built a multi-stage generative AI system and ran a think-aloud lab study with 20 participants, analyzed thematically; the manuscript is under review. Before that, conducted seven hour-long interviews on cross-cultural mingling and built an LLM-supported self-presentation ideation prototype, published at CHI EA 2025.',
   },
   {
     title: 'Undergraduate Research Assistant',

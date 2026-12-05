@@ -32,7 +32,7 @@ export const timelineNow = '2026-11'
 export const timelineYears = [2026, 2025, 2024, 2023, 2022, 2021]
 
 export const yearSummaries: Record<number, string> = {
-  2026: 'Finishing the master’s thesis and moving into research on waiting for AI agents.',
+  2026: 'Finishing the master’s thesis and moving into research on human–AI agent interaction.',
   2025: 'First CHI publication, teaching, and the OpenHCI demo.',
   2024: 'Exchange at KTH, then starting graduate research with Nanyi Bi.',
   2023: 'Frontend work in industry and digital-literacy workshops.',
@@ -66,7 +66,7 @@ export const timelineItems: TimelineItem[] = [
     end: '2027-01',
     note: 'Through January 2027 (expected)',
     detail:
-      'A qualitative study of people waiting for AI agents to finish delegated tasks: interviews, analysis, and iterative transcript review.',
+      'An ongoing qualitative study of human–AI agent interaction: interviews, analysis, and iterative transcript review.',
   },
   {
     lane: 'publications',

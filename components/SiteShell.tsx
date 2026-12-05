@@ -7,6 +7,7 @@ import Header from '@/components/Header'
 import Sidebar from '@/components/Sidebar'
 import Footer from '@/components/Footer'
 import AnalyticsEvents from '@/components/AnalyticsEvents'
+import CafeGlow from '@/components/CafeGlow'
 import siteMetadata from '@/data/siteMetadata'
 import { Locale, htmlLang } from '@/data/i18n'
 import { dictionary } from '@/data/dictionary'
@@ -69,6 +70,7 @@ export default function SiteShell({
         <ThemeProviders>
           <Analytics analyticsConfig={siteMetadata.analytics as AnalyticsConfig} />
           <AnalyticsEvents />
+          <CafeGlow />
           <a className="skip-to-content" href="#main-content">
             {t.skipToContent}
           </a>

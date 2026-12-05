@@ -18,7 +18,7 @@ export const nowItems: NowItem[] = [
     lane: 'research',
     label: 'Studying',
     glyph: 'caret',
-    text: 'How people wait for AI agents to finish delegated tasks',
+    text: 'An ongoing qualitative study of human–AI agent interaction',
     detail: 'Part-time research assistant with Nanyi Bi, NTU · since September 2026',
   },
   {

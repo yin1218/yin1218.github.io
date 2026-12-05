@@ -8,13 +8,13 @@ export const publicationDetails: PublicationDetail[] = [
     id: 'self-interpretations',
     shortTitle: 'AI 生成的自我詮釋',
     eyebrow: '人與 AI 互動 · 自我呈現',
-    summary: '人們讀到 AI 對「自己是誰」的詮釋時，會怎麼表述自己，又會怎麼預想在他人面前呈現自己。',
+    summary: '一套生成式 AI 系統與一場放聲思考實驗，探討人們如何回應 AI 對自己的詮釋。',
     description: '巫芊瑩與 Nanyi Bi 關於 AI 生成自我詮釋的碩士論文研究；稿件審查中。',
     steps: [
       {
         label: '01 · 建置',
         title: '生成式 AI 系統',
-        text: '把個人素材轉成描繪自我的標籤、敘事與圖像。',
+        text: '為碩士論文研究而開發。',
       },
       {
         label: '02 · 研究',
@@ -41,10 +41,7 @@ export const publicationDetails: PublicationDetail[] = [
         id: 'approach',
         nav: '研究方法',
         title: '研究方法',
-        paragraphs: [
-          '我開發了一套生成式 AI 系統，把個人素材轉成描繪自我的標籤、敘事與圖像，並做了一場質性實驗室研究：二十位成年初顯期的參與者一邊讀系統對自己的描述，一邊放聲思考。',
-          '分析歸納出參與者回應時表述自己的四種方式，彼此互有重疊：區辨、連結、脈絡化與比較。分析也拆開了三件很容易混為一談的事：表述自己、接受 AI 的輸出，以及預想把這份輸出呈現給他人。',
-        ],
+        paragraphs: ['一套生成式 AI 系統與一場放聲思考實驗，探討人們如何回應 AI 對自己的詮釋。'],
       },
       {
         id: 'status',

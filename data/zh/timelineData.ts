@@ -12,7 +12,7 @@ export const lanes: { id: LaneId; title: string; short: string }[] = [
 ]
 
 export const yearSummaries: Record<number, string> = {
-  2026: '完成碩士論文，接著投入「等待 AI 代理人」的研究。',
+  2026: '完成碩士論文，接著投入人與 AI 代理人互動的研究。',
   2025: '首篇 CHI 論文發表、擔任助教，以及 OpenHCI 展示作品。',
   2024: '赴 KTH 交換，接著進入研究所，在 Nanyi Bi 指導下做研究。',
   2023: '在業界做前端開發，並開設數位素養工作坊。',
@@ -45,7 +45,7 @@ export const timelineItems: TimelineItem[] = [
     start: '2026-09',
     end: '2027-01',
     note: '預計至 2027 年 1 月',
-    detail: '質性研究，探討人們如何等待 AI 代理人完成交辦的任務：訪談、分析，以及反覆檢視逐字稿。',
+    detail: '進行中的質性研究，探討人與 AI 代理人的互動：訪談、分析，以及反覆檢視逐字稿。',
   },
   {
     lane: 'publications',
