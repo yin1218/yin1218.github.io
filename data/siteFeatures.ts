@@ -10,7 +10,8 @@ export const showBlog: boolean = false
 // Keep localized pages available while hiding the language switch.
 export const showLanguageSwitch: boolean = false
 
-// Keep the About page available while hiding its navigation entry.
+// The About page is offline: no navigation entry and no /about address. Its route is kept in
+// app/_hidden/about; to restore it, move that folder back to app/(en)/about and set this to true.
 export const showAbout: boolean = false
 
 // Keep publication detail pages available while hiding their links in publication lists.

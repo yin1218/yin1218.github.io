@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import siteMetadata from '@/data/siteMetadata'
 import { Locale, htmlLang, localizePath, publicLocales, ogLocale } from '@/data/i18n'
+import { showAbout } from '@/data/siteFeatures'
 
 export const pageSEO = {
   home: {
@@ -257,7 +258,12 @@ export function rootMetadata(locale: Locale): Metadata {
     metadataBase: new URL(siteMetadata.siteUrl),
     title: { default: home.title, template: `%s | ${siteTitle[locale]}` },
     applicationName: siteTitle[locale],
-    authors: [{ name: siteMetadata.author, url: absoluteUrl(localizePath('/about', locale)) }],
+    authors: [
+      {
+        name: siteMetadata.author,
+        url: absoluteUrl(localizePath(showAbout ? '/about' : '/', locale)),
+      },
+    ],
     creator: siteMetadata.author,
     verification: process.env.GOOGLE_SITE_VERIFICATION
       ? { google: process.env.GOOGLE_SITE_VERIFICATION }

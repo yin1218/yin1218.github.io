@@ -2,6 +2,7 @@ import type { MetadataRoute } from 'next'
 import { essays, essayAlternates, blogAlternates } from '@/data/essays'
 import { publicLocales, localizePath } from '@/data/i18n'
 import { publicationDetails } from '@/data/publicationDetails'
+import { showAbout } from '@/data/siteFeatures'
 import { absoluteUrl, languageAlternates, pageSEO } from './seo'
 
 export const dynamic = 'force-static'
@@ -13,6 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter(
       (page) => (!('index' in page) || page.index !== false) && !page.path.startsWith('/blog')
     )
+    .filter((page) => showAbout || page.path !== '/about')
     .map((page) => page.path as string)
   // Every publication has a detail page; only some of them have an entry in pageSEO.
   for (const { id } of publicationDetails) {

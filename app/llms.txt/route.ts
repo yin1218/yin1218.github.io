@@ -2,6 +2,7 @@ import siteMetadata from '@/data/siteMetadata'
 import { education, publications, researchExperience } from '@/data/academicData'
 import { publicationDetails } from '@/data/publicationDetails'
 import { publicLocales } from '@/data/i18n'
+import { showAbout } from '@/data/siteFeatures'
 import { absoluteUrl, pageSEO } from '../seo'
 
 export const dynamic = 'force-static'
@@ -36,7 +37,7 @@ export function GET() {
     '## Pages',
     '',
     ...[
-      pageSEO.about,
+      ...(showAbout ? [pageSEO.about] : []),
       pageSEO.resume,
       pageSEO.projects,
       pageSEO.publications,
