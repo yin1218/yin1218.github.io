@@ -13,20 +13,29 @@ export default function EssaysPage({ locale }: { locale: Locale }) {
     <div className="academic-document academic-prose">
       <p className="eyebrow">{t.eyebrow}</p>
       <h1>{t.title}</h1>
-      <ul>
+      <ul className="essay-list">
         {essays(locale).map((post) => {
-          const { minutes, lang } = readingTime(post)
+          const { minutes } = readingTime(post)
+          const month = new Date(post.date).toLocaleDateString(
+            locale === 'zh' ? 'zh-TW' : 'en-US',
+            {
+              year: 'numeric',
+              month: 'short',
+              timeZone: 'UTC',
+            }
+          )
           return (
             <li key={post.slug}>
-              <Link href={`/blog/${post.slug}`}>{post.title}</Link>{' '}
-              <span className="essay-list-meta" lang={htmlLang[lang]}>
-                {dictionary[lang].essay.readingTime(minutes)}
+              <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+              <span className="essay-list-meta" lang={htmlLang[locale]}>
+                <time dateTime={post.date.slice(0, 7)}>{month}</time> ·{' '}
+                {dictionary[locale].essay.readingTime(minutes)}
               </span>
             </li>
           )
         })}
       </ul>
-      <p>
+      <p className="essay-list-feed">
         <a href={feedPath(locale)}>{t.subscribe}</a>
       </p>
     </div>

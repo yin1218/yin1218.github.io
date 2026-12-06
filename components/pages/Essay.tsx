@@ -26,11 +26,11 @@ export default function EssayPage({ post }: { post: Blog }) {
         </ol>
       </nav>
     ) : null
-  // Labels follow the language the post is written in, which is not always its locale.
+  // Labels follow the site language (the locale), whatever language the post is written in.
   const reading = readingTime(post)
-  const t = dictionary[reading.lang].essay
+  const t = dictionary[post.locale].essay
   const EssayReadingTime = () => (
-    <span lang={htmlLang[reading.lang]}>{t.readingTime(reading.minutes)}</span>
+    <span lang={htmlLang[post.locale]}>{t.readingTime(reading.minutes)}</span>
   )
   const EssayMeta = () => (
     <p className="essay-meta">
@@ -42,7 +42,7 @@ export default function EssayPage({ post }: { post: Blog }) {
       url={url}
       title={post.title}
       feed={feedPath(post.locale)}
-      lang={htmlLang[reading.lang]}
+      lang={htmlLang[post.locale]}
       labels={{ copyLink: t.copyLink, copied: t.copied, share: t.share, rss: t.rss }}
     />
   )
