@@ -32,11 +32,11 @@ const projectsData: Project[] = [
   {
     id: 'columbarium-theatre',
     title: 'Immersive theatre from the perspective of the deceased',
-    roles: ['Concept', 'Video production'],
+    roles: ['Production coordination', 'Video production'],
     description:
       'A spatial storytelling piece by a three-person team in an interdisciplinary arts course. The audience sits in a space staged as a columbarium and watches prerecorded stories of visitors from the position of those being remembered.',
     contribution:
-      'Contributed to the concept, narrative, and spatial arrangement. Secured the filming location, helped with filming and coordinated part of the crew, and edited and post-produced the video.',
+      'Took part in team discussions on the concept and spatial arrangement. Secured the filming location, helped with filming and coordinated part of the crew, and edited and post-produced the video.',
     date: 'Spring 2025',
     featured: false,
   },

@@ -31,10 +31,10 @@ const projectsData: Project[] = [
   {
     id: 'columbarium-theatre',
     title: '從逝者視角出發的沉浸式劇場',
-    roles: ['概念發想', '影片製作'],
+    roles: ['製作協調', '影片製作'],
     description:
       '跨領域藝術課程中，三人團隊創作的空間敘事作品。觀眾坐在佈置成納骨塔的空間裡，從被懷念者的位置，觀看預先錄好的訪客故事。',
-    contribution: '參與概念、敘事與空間配置；負責場地聯繫、協助拍攝與部分人力調度，並完成影片剪輯與後製。',
+    contribution: '參與概念與空間配置的團隊討論；負責場地聯繫、協助拍攝與部分人力調度，並完成影片剪輯與後製。',
     date: '2025 年春季',
     featured: false,
   },
