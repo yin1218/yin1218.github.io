@@ -1433,6 +1433,20 @@ html {
 .academic-section.academic-prose h2 {
   margin-top: 0;
 }
+/* Second-level headings in essays: a step below h2, still clearly apart from the text. */
+.academic-prose h3 {
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: normal;
+  color: var(--color-gray-800);
+  margin: 1.75rem 0 0.5rem;
+  scroll-margin-top: 2rem;
+}
+.academic-prose h2 + h3 {
+  margin-top: 1rem;
+}
 .academic-prose p,
 .academic-prose li {
   font-size: 0.95rem;
@@ -1549,6 +1563,7 @@ html {
   font-weight: 500;
 }
 .dark .academic-prose h2,
+.dark .academic-prose h3,
 .dark .study-process strong {
   color: var(--color-gray-100);
 }
