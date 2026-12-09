@@ -36,7 +36,7 @@ const projectsData: Project[] = [
     description:
       'A spatial storytelling piece by a three-person team in an interdisciplinary arts course. The audience sits in a space staged as a columbarium and watches prerecorded stories of visitors from the position of those being remembered.',
     contribution:
-      'Contributed to the concept, narrative, script, and spatial arrangement. Edited and post-produced the video and supported filming.',
+      'Contributed to the concept, narrative, and spatial arrangement. Secured the filming location, helped with filming and coordinated part of the crew, and edited and post-produced the video.',
     date: 'Spring 2025',
     featured: false,
   },
