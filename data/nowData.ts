@@ -30,10 +30,10 @@ export const nowItems: NowItem[] = [
   },
   {
     lane: 'publications',
-    label: 'Under review',
+    label: 'Conditionally accepted',
     glyph: 'dots',
     text: 'AI-generated self-interpretations',
-    detail: 'Thesis paper, manuscript under review',
+    detail: 'Thesis paper, conditionally accepted to CHI 2027',
     href: '/publications/self-interpretations',
   },
 ]

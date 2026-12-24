@@ -1,5 +1,5 @@
 import siteMetadata from '@/data/siteMetadata'
-import { education, publications, researchExperience } from '@/data/academicData'
+import { education, isUnpublished, publications, researchExperience } from '@/data/academicData'
 import { publicationDetails } from '@/data/publicationDetails'
 import { publicLocales } from '@/data/i18n'
 import { showAbout } from '@/data/siteFeatures'
@@ -29,12 +29,11 @@ export function GET() {
     '',
     '## Publications',
     '',
-    // Work under review is listed without a link: its detail page is noindex.
+    // Unpublished work is listed without a link: its detail page is noindex.
     ...publications.map((p) => {
-      const title =
-        p.type === 'Under review'
-          ? p.title
-          : `[${p.title}](${absoluteUrl(`/publications/${p.id}`)})`
+      const title = isUnpublished(p)
+        ? p.title
+        : `[${p.title}](${absoluteUrl(`/publications/${p.id}`)})`
       return `- ${title}: ${p.authors.join(', ')}. ${p.venue}, ${p.year}. ${summary(p.id)}`
     }),
     '',

@@ -20,10 +20,10 @@ export const nowItems: NowItem[] = [
   },
   {
     lane: 'publications',
-    label: '審查中',
+    label: '有條件接受',
     glyph: 'dots',
     text: 'AI 生成的自我詮釋',
-    detail: '碩士論文，稿件審查中',
+    detail: '碩士論文，已獲 CHI 2027 有條件接受',
     href: '/publications/self-interpretations',
   },
 ]

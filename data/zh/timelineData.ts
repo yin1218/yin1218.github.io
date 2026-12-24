@@ -50,7 +50,7 @@ export const timelineItems: TimelineItem[] = [
   {
     lane: 'publications',
     title: 'AI 生成的自我詮釋',
-    org: '稿件審查中',
+    org: 'CHI 2027 · 有條件接受',
     start: '2026',
     detail: '碩士論文研究：人們如何閱讀 AI 對自己的詮釋。',
     href: '/publications/self-interpretations',
