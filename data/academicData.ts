@@ -98,8 +98,9 @@ export const publications: PublicationItem[] = [
     type: 'Conditionally accepted',
     year: '2027',
     authors: ['Chien-Yin Wu', 'Nanyi Bi'],
-    title: 'A study of AI-generated self-interpretations and anticipated self-presentation',
-    venue: 'CHI 2027, conditionally accepted (title withheld)',
+    title:
+      'Seeing Yourself Before Being Seen: Participant Articulation and Anticipated Self-Presentation with AI-Generated Self-Interpretations',
+    venue: 'CHI 2027, conditionally accepted',
   },
   {
     id: 'beyond-adaptation',
