@@ -76,7 +76,7 @@ export const publicationDetails: PublicationDetail[] = [
     ],
     roleNote: 'Carried out with my advisor, Nanyi Bi, at National Taiwan University.',
     citation:
-      'Chien-Yin Wu and Nanyi Bi. A study of AI-generated self-interpretations and anticipated self-presentation. Conditionally accepted to CHI 2027 (title withheld).',
+      'Chien-Yin Wu and Nanyi Bi. Seeing Yourself Before Being Seen: Participant Articulation and Anticipated Self-Presentation with AI-Generated Self-Interpretations. Conditionally accepted to CHI 2027.',
   },
   {
     id: 'beyond-adaptation',
