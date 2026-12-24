@@ -1,8 +1,8 @@
 // Google Scholar / Highwire `citation_*` meta tags for publication detail pages.
 // Bibliographic values always come from the English records (the papers are in English),
-// whichever locale the page is rendered in. Works under review get no tags.
+// whichever locale the page is rendered in. Unpublished works get no tags.
 import { absoluteUrl } from 'app/seo'
-import { publication, publications } from './academicData'
+import { isUnpublished, publication, publications } from './academicData'
 import { publicationDetails } from './publicationDetails'
 import { localizePath, Locale } from './i18n'
 
@@ -10,7 +10,7 @@ type CitationMeta = Record<string, string | string[]>
 
 export function citationMeta(slug: string, locale: Locale): CitationMeta | undefined {
   const item = publications.find((entry) => entry.id === slug)
-  if (!item || item.type === 'Under review') return undefined
+  if (!item || isUnpublished(item)) return undefined
 
   const pageUrl = absoluteUrl(localizePath(`/publications/${slug}`, locale))
 

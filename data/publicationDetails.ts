@@ -1,6 +1,6 @@
 // One detail page per publication (/publications/<id>). `id` matches data/academicData.ts.
-// For work under review, describe the study design and what the paper distinguishes;
-// leave detailed findings and data out until the review is complete.
+// For work not yet published, describe the study design and what the paper distinguishes;
+// leave detailed findings and data out until the paper is published.
 export interface PublicationDetail {
   id: string
   shortTitle: string
@@ -22,7 +22,7 @@ export const publicationDetails: PublicationDetail[] = [
     summary:
       'A generative AI system and a think-aloud study on how people respond to AI-generated interpretations of themselves.',
     description:
-      'A master’s thesis study of AI-generated self-interpretations by Chien-Yin Wu and Nanyi Bi; manuscript under review.',
+      'A master’s thesis study of AI-generated self-interpretations by Chien-Yin Wu and Nanyi Bi; conditionally accepted to CHI 2027.',
     steps: [
       {
         label: '01 · Build',
@@ -63,7 +63,7 @@ export const publicationDetails: PublicationDetail[] = [
         nav: 'Status',
         title: 'Status',
         paragraphs: [
-          'The manuscript is under review. Detailed findings will be added here once the review is complete.',
+          'The paper is conditionally accepted to CHI 2027. Detailed findings will be added here once it is published.',
         ],
       },
     ],
@@ -76,7 +76,7 @@ export const publicationDetails: PublicationDetail[] = [
     ],
     roleNote: 'Carried out with my advisor, Nanyi Bi, at National Taiwan University.',
     citation:
-      'Chien-Yin Wu and Nanyi Bi. A study of AI-generated self-interpretations and anticipated self-presentation. Manuscript under review (title withheld).',
+      'Chien-Yin Wu and Nanyi Bi. A study of AI-generated self-interpretations and anticipated self-presentation. Conditionally accepted to CHI 2027 (title withheld).',
   },
   {
     id: 'beyond-adaptation',

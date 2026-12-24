@@ -17,7 +17,7 @@ export async function generateMetadata(props: { params: Promise<{ slug: string }
     description: found.detail.description,
     path: `/publications/${found.detail.id}`,
     locale: 'en',
-    index: !found.underReview,
+    index: !found.unpublished,
   })
   const other = citationMeta(found.detail.id, 'en')
   return other ? { ...metadata, other } : metadata

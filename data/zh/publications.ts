@@ -1,11 +1,12 @@
 // Traditional Chinese (Taiwan) counterparts of the publication list in data/academicData.ts.
-// `type` is a display string here; the English data decides what is "Under review".
+// `type` is a display string here; the English data decides what is still unpublished.
 import type { PublicationItem } from '../academicData'
 
 export type ZhPublicationItem = Omit<PublicationItem, 'type'> & { type: string }
 
 export const publicationTypes: Record<PublicationItem['type'], string> = {
   'Under review': '審查中',
+  'Conditionally accepted': '有條件接受',
   'Conference extended abstract': '研討會延伸摘要',
   Demo: '展示',
 }
@@ -13,11 +14,11 @@ export const publicationTypes: Record<PublicationItem['type'], string> = {
 export const publications: ZhPublicationItem[] = [
   {
     id: 'self-interpretations',
-    type: publicationTypes['Under review'],
-    year: '2026',
+    type: publicationTypes['Conditionally accepted'],
+    year: '2027',
     authors: ['Chien-Yin Wu', 'Nanyi Bi'],
     title: 'AI 生成的自我詮釋與預期的自我呈現之研究',
-    venue: '審查中稿件（題目暫不公開）',
+    venue: 'CHI 2027，有條件接受（題目暫不公開）',
   },
   {
     id: 'beyond-adaptation',

@@ -76,7 +76,7 @@ export const publication = {
 // TAICHI title and author order checked against the official TAICHI 2025 agenda.
 export interface PublicationItem {
   id: string
-  type: 'Under review' | 'Conference extended abstract' | 'Demo'
+  type: 'Under review' | 'Conditionally accepted' | 'Conference extended abstract' | 'Demo'
   year: string
   authors: string[]
   title: string
@@ -86,16 +86,20 @@ export interface PublicationItem {
   links?: { label: string; href: string }[]
 }
 
+// Not yet published: detail pages stay noindex, out of the sitemap, and without citation tags.
+export const isUnpublished = (item: PublicationItem) =>
+  item.type === 'Under review' || item.type === 'Conditionally accepted'
+
 export const selfName = 'Chien-Yin Wu'
 
 export const publications: PublicationItem[] = [
   {
     id: 'self-interpretations',
-    type: 'Under review',
-    year: '2026',
+    type: 'Conditionally accepted',
+    year: '2027',
     authors: ['Chien-Yin Wu', 'Nanyi Bi'],
     title: 'A study of AI-generated self-interpretations and anticipated self-presentation',
-    venue: 'Manuscript under review (title withheld)',
+    venue: 'CHI 2027, conditionally accepted (title withheld)',
   },
   {
     id: 'beyond-adaptation',
@@ -144,7 +148,7 @@ export const researchExperience: Experience[] = [
     organization: 'National Taiwan University · Advisor: Nanyi Bi',
     date: 'Summer 2024 – August 2026',
     description:
-      'Master’s thesis: designed and built a multi-stage generative AI system and ran a think-aloud lab study with 20 participants, analyzed thematically; the manuscript is under review. Before that, conducted seven hour-long interviews on cross-cultural mingling and built an LLM-supported self-presentation ideation prototype, published at CHI EA 2025.',
+      'Master’s thesis: designed and built a multi-stage generative AI system and ran a think-aloud lab study with 20 participants, analyzed thematically; the paper is conditionally accepted to CHI 2027. Before that, conducted seven hour-long interviews on cross-cultural mingling and built an LLM-supported self-presentation ideation prototype, published at CHI EA 2025.',
   },
   {
     title: 'Undergraduate Research Assistant',

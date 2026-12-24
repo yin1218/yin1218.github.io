@@ -6,7 +6,7 @@ import { getPublications, getPublicationDetails } from '@/data/localized'
 import { researchStructuredData } from '@/data/structuredData'
 import { Locale } from '@/data/i18n'
 import { dictionary } from '@/data/dictionary'
-import { publications as enPublications } from '@/data/academicData'
+import { isUnpublished, publications as enPublications } from '@/data/academicData'
 import { publicationDetails as enDetails } from '@/data/publicationDetails'
 
 const CJK = /[一-鿿]/
@@ -18,10 +18,10 @@ export const publicationSlugs = () => enDetails.map((detail) => ({ slug: detail.
 export const findPublication = (slug: string, locale: Locale) => {
   const detail = getPublicationDetails(locale).find((entry) => entry.id === slug)
   const item = getPublications(locale).find((entry) => entry.id === slug)
-  // The English record decides whether a paper is still under review (and so noindex).
+  // The English record decides whether a paper is still unpublished (and so noindex).
   const english = enPublications.find((entry) => entry.id === slug)
   return detail && item && english
-    ? { detail, item, underReview: english.type === 'Under review' }
+    ? { detail, item, unpublished: isUnpublished(english) }
     : undefined
 }
 

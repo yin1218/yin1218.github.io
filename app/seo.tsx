@@ -31,7 +31,7 @@ export const pageSEO = {
     path: '/publications',
     title: 'Publications',
     description:
-      'Publications by Chien-Yin Wu (巫芊瑩): CHI EA 2025 Late-Breaking Work, a manuscript under review, and a TAICHI 2025 demo.',
+      'Publications by Chien-Yin Wu (巫芊瑩): CHI EA 2025 Late-Breaking Work, a paper conditionally accepted to CHI 2027, and a TAICHI 2025 demo.',
   },
   resume: {
     path: '/resume',
@@ -112,7 +112,7 @@ export const pageSEOzh: { [K in keyof typeof pageSEO]: PageSEO } = {
     path: '/publications',
     title: '學術著作',
     description:
-      '巫芊瑩（Chien-Yin Wu）的學術著作：CHI EA 2025 Late-Breaking Work、一篇審查中的稿件，以及 TAICHI 2025 展示作品。',
+      '巫芊瑩（Chien-Yin Wu）的學術著作：CHI EA 2025 Late-Breaking Work、一篇獲 CHI 2027 有條件接受的論文，以及 TAICHI 2025 展示作品。',
   },
   resume: {
     path: '/resume',

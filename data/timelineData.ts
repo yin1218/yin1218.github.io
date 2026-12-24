@@ -71,7 +71,7 @@ export const timelineItems: TimelineItem[] = [
   {
     lane: 'publications',
     title: 'AI-generated self-interpretations',
-    org: 'Manuscript under review',
+    org: 'CHI 2027 · Conditionally accepted',
     start: '2026',
     detail: 'Thesis study of how people read AI-generated interpretations of themselves.',
     href: '/publications/self-interpretations',

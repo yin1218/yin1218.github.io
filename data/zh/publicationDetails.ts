@@ -1,5 +1,5 @@
 // Traditional Chinese (Taiwan) counterpart of data/publicationDetails.ts, with the same shape
-// and the same ids. For work under review, describe the study design only; leave detailed
+// and the same ids. For work not yet published, describe the study design only; leave detailed
 // findings out until the review is complete.
 import type { PublicationDetail } from '../publicationDetails'
 
@@ -9,7 +9,7 @@ export const publicationDetails: PublicationDetail[] = [
     shortTitle: 'AI 生成的自我詮釋',
     eyebrow: '人與 AI 互動 · 自我呈現',
     summary: '一套生成式 AI 系統與一場放聲思考實驗，探討人們如何回應 AI 對自己的詮釋。',
-    description: '巫芊瑩與 Nanyi Bi 關於 AI 生成自我詮釋的碩士論文研究；稿件審查中。',
+    description: '巫芊瑩與 Nanyi Bi 關於 AI 生成自我詮釋的碩士論文研究；已獲 CHI 2027 有條件接受。',
     steps: [
       {
         label: '01 · 建置',
@@ -47,13 +47,13 @@ export const publicationDetails: PublicationDetail[] = [
         id: 'status',
         nav: '進度',
         title: '進度',
-        paragraphs: ['稿件審查中，審查結束後會在這裡補上詳細的研究發現。'],
+        paragraphs: ['論文已獲 CHI 2027 有條件接受，正式發表後會在這裡補上詳細的研究發現。'],
       },
     ],
     roles: ['系統開發', '研究設計', '放聲思考實驗', '主題分析', '論文撰寫'],
     roleNote: '與指導教授 Nanyi Bi 於國立臺灣大學共同完成。',
     citation:
-      'Chien-Yin Wu、Nanyi Bi。AI 生成的自我詮釋與預期的自我呈現之研究。審查中稿件（題目暫不公開）。',
+      'Chien-Yin Wu、Nanyi Bi。AI 生成的自我詮釋與預期的自我呈現之研究。CHI 2027 有條件接受（題目暫不公開）。',
   },
   {
     id: 'beyond-adaptation',
