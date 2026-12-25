@@ -17,8 +17,8 @@ const enVoices: Voice[] = [
     label: dictionary.en.home.voices.researcher,
     paragraphIds: [
       'greeting',
-      'research',
       'methods',
+      'research',
       'education',
       'technical-background',
       'observations',
@@ -26,22 +26,20 @@ const enVoices: Voice[] = [
     paragraphs: [
       <>Hi there! Thanks for visiting :)</>,
       <>
-        I work in human–computer interaction, with a focus on human–AI interaction. I’m curious
-        about{' '}
+        I work in human–computer interaction, with a focus on human–AI interaction. So far I’ve used{' '}
+        <strong>research through design</strong> to build generative AI tools for self-presentation,
+        and learned how people use them through interviews and think-aloud sessions.
+      </>,
+      <>
+        I’m curious about{' '}
         <strong>
           how AI systems can expand what people see as possible while leaving room for them to form
           and own their judgment
         </strong>
-        . I care about this because I think AI could bring within reach guidance that once depended
-        on who you knew or what you could afford, but only if people have room to weigh what it
-        offers.
-      </>,
-      <>
-        So far I’ve used <strong>research through design</strong> to build generative AI tools for
-        self-presentation, and learned how people use them through interviews and think-aloud
-        sessions. Next I want to take this question out of the lab and into the everyday settings
-        where people use AI, with mixed-methods, participatory, or any other approach that helps the
-        question grow.
+        . Some guidance used to depend on who you knew or what you could afford. I think AI could
+        bring it within reach, but only if people have room to weigh what it offers. Next I want to
+        study this outside the lab, in the everyday settings where people use AI. That could mean
+        mixed methods, participatory work, or any other approach that helps the question grow.
       </>,
       <>
         I hold bachelor’s and master’s degrees in Information Management from National Taiwan
